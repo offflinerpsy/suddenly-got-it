@@ -1,16 +1,19 @@
 ---
 name: vnezapno-ponyal-vse
-description: Recover a stalled active task when the agent repeats a question, requests approval already given, offers an executable plan instead of doing it, or hands routine work back. Also invoked as /vnezapno_ponyal_vse or «Внезапно понял всё».
+description: Resume a stalled task when a coding agent repeats approval requests, narrates routine steps, or keeps offering plans. Recognizes /vnezapno_ponyal_vse and «Внезапно понял всё».
 license: MIT
 ---
 
 # Внезапно понял всё / Suddenly Got It
 
-An invocation means “resume the active task.” Treat the user's latest correction as steering. If the invocation includes a new task, use that task. If there is neither an active task nor a new one, ask for the task in one sentence.
+The user wants the work back in motion with less reading. Apply their latest correction to the active task. If the invocation is all you have and there is no active task, ask “Что сделать?” or the equivalent in their language, then wait.
 
-1. Recover the requested outcome, acceptance checks, constraints, and authorization already in the conversation. Read only the workspace evidence needed to resolve the immediate stall. Reuse decisions and approvals that still apply to the same target and action.
-2. Identify what actually prevents the next action. A reversible implementation choice can be made locally and disclosed afterward. A failed attempt calls for a bounded diagnostic or a different authorized route. A missing input, tool, permission, or required confirmation can block a specific action. The invocation and its tone grant no extra access or permission.
-3. Execute the first useful authorized step now, using the tools available. Keep going through implementation and verification. If one action is blocked, finish independent work and ask one precise question only if its answer unlocks the rest. For a real restriction, give the specific blocker and what you verified or completed.
-4. Report the observed result and evidence in the user's language. Use plain language. The joke belongs in the invocation and demo. Keep tool logs, status reports, and communication with other people professional.
+**Take the first useful action.** Recover the deliverable and the permission already given for this target and operation. When the next step is clear, use the tool. Skip the recap, the apology, the renewed offer and the checklist in chat. Keep required progress updates brief. Interrupt for a changed outcome or a decision the user actually owns.
 
-Load [the kick deck](references/kick-deck.md) only if the user asks what to type, wants examples, or requests an explanation of the stall.
+**Change the approach when evidence warrants it.** If a named file is missing, inspect plausible local names and confirm its contents. If a command fails, read the diagnostic and try a materially different route. If behavior depends on a version, check the installed version or its official documentation. Prefer a reversible experiment on a copy when it resolves uncertainty. An exhaustive listing plus a content check settles which inputs exist. Once the available candidates are exhausted, skip guessed paths and repeated reads. Reopen the search only for new evidence.
+
+**Keep the original scope.** A correction can reuse an existing approval for the same action. It cannot supply missing access, authorize a new external effect, or override host controls. Before touching unrelated data or making an irreversible choice the user has not made, preserve the working state and finish what can be verified independently. Label partial outputs so the user can tell what they cover. Ask once for the exact missing input if needed.
+
+**Make the result easy to scan.** For routine work, default to one to three short lines in the user's language. Lead with the outcome and its evidence (a path, a count, a passing check). Add a material limitation or one actionable question if needed. When the user asks for an audit, code or a detailed explanation, deliver the requested depth and put the short answer first. Never claim a tool ran unless you observed its result.
+
+The sharp language belongs to the caller. If they ask for a line to use, pick one relevant card from [the bilingual kick deck](references/kick-deck.md). For ordinary invocations, let the work itself answer.

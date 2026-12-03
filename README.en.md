@@ -24,7 +24,9 @@ The Moon Museum is fictional. The demo includes [two CSV files and a local conve
 >
 > **Agent.** Suddenly got it. Read both CSVs, wrote `report.json`, and checked the total. 5 tickets: Orbit 3, Crater 2.
 
-[The Kick Deck](skills/vnezapno-ponyal-vse/references/kick-deck.md) has six lines for common stalls. One option: “If it’s reversible, pick one. We’re hardly redesigning the national flag.” If a file or permission really is missing, the agent finishes the work it can and names the missing piece. Your agent’s permissions and constraints apply.
+“Your fucking preface is longer than the job. Give me the filename and the check you ran.” For routine tasks the skill asks for a one-to-three-line result. If the inputs cover only half the job, the agent labels that half and names what is missing. For a detailed audit, the finding comes first and the evidence follows. [All 14 cards in English and Russian](skills/vnezapno-ponyal-vse/references/kick-deck.md).
+
+[Installed-skill audit and four reproducible Codex checks](docs/skill-audit.md)
 
 ## Install
 
