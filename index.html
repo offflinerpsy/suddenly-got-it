@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3efe3">
+    <meta name="description" content="«Внезапно понял всё». Открытый скилл для агента, который застрял между «могу» и «сделал».">
+    <title>Внезапно понял всё</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <a class="wordmark" href="./" aria-label="Внезапно понял всё"><span class="brand-icon" aria-hidden="true"></span><span>VPNV<span class="wordmark-dot">.</span></span></a>
+        <nav class="nav" aria-label="Язык и код" data-aria="nav">
+          <div class="languages" aria-label="Язык" data-aria="language">
+            <button type="button" lang="ru" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="source-link" href="https://github.com/offflinerpsy/vnezapno-ponyal-vse">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero" aria-labelledby="title">
+          <div class="intro">
+            <p class="eyebrow"><span aria-hidden="true"></span><span data-text="eyebrow">ОТКРЫТЫЙ СКИЛЛ ДЛЯ ИИ-АГЕНТОВ</span></p>
+            <h1 id="title"><span data-text="titleFirst">Внезапно</span> <strong data-text="titleSecond">понял всё<span>.</span></strong></h1>
+            <p class="lede" data-text="lede">Для агента, который застрял между «могу» и «сделал».</p>
+          </div>
+          <div class="command">
+            <code>/vnezapno_ponyal_vse</code>
+            <button type="button" id="copy" data-text="copy">Копировать</button>
+            <span class="sr-only" id="copy-status" role="status"></span>
+          </div>
+        </section>
+        <section class="demo" aria-labelledby="demo-title" data-stage="0">
+          <header class="demo-header">
+            <div>
+              <p class="case" data-text="caseLabel">МУЗЕЙ ЛУНЫ / ВЫМЫШЛЕННАЯ СЦЕНА</p>
+              <h2 id="demo-title" data-text="demoTitle">Дело о двух CSV</h2>
+            </div>
+            <p class="stage-status" id="stage-status" role="status"><span aria-hidden="true"></span><span id="stage-label"></span></p>
+          </header>
+          <div class="screens">
+            <div class="stage" id="stage" aria-hidden="true">
+              <div class="stage-art"></div>
+              <div class="stage-coord"><span>VPNV / 3D</span><span>◈</span></div>
+              <div class="stage-footer"><span>BOT_01</span><span id="robot-status">STANDBY</span></div>
+            </div>
+            <div class="chat">
+              <ol class="conversation" id="conversation" aria-label="Переписка" data-aria="conversation"></ol>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="steps" aria-label="Сцены" data-aria="scenes">
+              <button type="button" data-step="0" aria-pressed="true"><span>01</span><span data-text="tab0">Замялся</span></button>
+              <button type="button" data-step="1" aria-pressed="false"><span>02</span><span data-text="tab1">Пинок</span></button>
+              <button type="button" data-step="2" aria-pressed="false"><span>03</span><span data-text="tab2">Сделал</span></button>
+            </div>
+            <button class="action" type="button" id="action"><span id="action-label">Дать пинка</span><span id="action-icon" aria-hidden="true">↳</span></button>
+          </div>
+          <noscript>Для анимации нужен JavaScript. <a href="https://github.com/offflinerpsy/vnezapno-ponyal-vse">Текстовый пример и код на GitHub</a>.</noscript>
+        </section>
+      </main>
+      <footer class="footer"><span data-text="footer">MIT · ИНСТРУКЦИЯ, ДЕМО И ИСХОДНИКИ</span><a href="https://github.com/offflinerpsy/vnezapno-ponyal-vse#readme" data-text="install">Установить скилл ↗</a></footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
