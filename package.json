@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "build:offline": "node scripts/build-offline.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "playwright test",
     "screenshots": "node scripts/capture.mjs"
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
+    "vite-plugin-singlefile": "2.3.4",
     "vite": "8.4.1"
   }
 }

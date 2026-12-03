@@ -1,6 +1,6 @@
 # Suddenly Got It.
 
-[Русский](README.md) · [Play the Three.js demo](https://offflinerpsy.github.io/vnezapno-ponyal-vse/?lang=en) · [MIT](LICENSE)
+[Русский](README.md) · [Download the Three.js demo](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest/download/vnezapno-ponyal-vse.html) · [MIT](LICENSE)
 
 **A skill for the AI agent that got as far as “I can do that” and set up camp.**
 
@@ -8,7 +8,9 @@ You ask it to do the work. It writes a plan. You ask it to follow the plan. It o
 
 `/vnezapno_ponyal_vse` gets the active task moving. The agent picks up the answers and approvals already in the conversation, takes the next available step, verifies the result, and names any specific blocker. Swearing is the doorbell. The agent still has to turn the handle.
 
-[![English demo. A robot at a console and a chat about two CSVs. After the kick, the agent reports a verified total of five tickets.](docs/screenshots/demo-en.png)](https://offflinerpsy.github.io/vnezapno-ponyal-vse/?lang=en)
+[![English demo. A robot at a console and a chat about two CSVs. After the kick, the agent reports a verified total of five tickets.](docs/screenshots/demo-en.png)](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest)
+
+Open the downloaded HTML in a browser. The animation, RU/EN switch, and all three scenes work offline.
 
 ## The kick in action
 
@@ -26,7 +28,7 @@ The Moon Museum is fictional. The demo includes [two CSV files and a local conve
 
 ## Install
 
-Clone the repository and copy the entire [`skills/vnezapno-ponyal-vse`](skills/vnezapno-ponyal-vse/) directory into your agent’s skills directory. For a project-only install, use the same path without `~/`.
+Download the [skill archive](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest/download/vnezapno-ponyal-vse-skill.zip) or clone the repository. Copy the entire [`skills/vnezapno-ponyal-vse`](skills/vnezapno-ponyal-vse/) directory into your agent’s skills directory. For a project-only install, use the same path without `~/`.
 
 | Agent | Install directory | Invocation |
 | --- | --- | --- |
@@ -50,6 +52,7 @@ Build, run browser checks, and refresh the screenshots
 
 ```sh
 npm run build
+npm run build:offline
 npx playwright install chromium
 npm test
 npm run screenshots

@@ -1,6 +1,6 @@
 # Внезапно понял всё.
 
-[English](README.en.md) · [Смотреть Three.js демо](https://offflinerpsy.github.io/vnezapno-ponyal-vse/) · [MIT](LICENSE)
+[English](README.en.md) · [Скачать Three.js демо](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest/download/vnezapno-ponyal-vse.html) · [MIT](LICENSE)
 
 **Скилл для агента, который дошёл до слова «могу» и разбил там лагерь.**
 
@@ -8,7 +8,9 @@
 
 `/vnezapno_ponyal_vse` возвращает агента к текущей задаче. Он поднимает из разговора уже данные ответы и разрешения, делает ближайший доступный шаг, проверяет результат и называет конкретный стоп, если упёрся. У мата тут роль звонка в дверь. Нажать на ручку агент должен сам.
 
-[![Русское демо. Робот у пульта и переписка о двух CSV. После пинка агент показывает итог: 5 билетов.](docs/screenshots/demo-ru.png)](https://offflinerpsy.github.io/vnezapno-ponyal-vse/)
+[![Русское демо. Робот у пульта и переписка о двух CSV. После пинка агент показывает итог: 5 билетов.](docs/screenshots/demo-ru.png)](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest)
+
+Откройте скачанный HTML в браузере. Анимация, переключение RU/EN и все три сцены работают без сети.
 
 ## Пинок в действии
 
@@ -26,7 +28,7 @@
 
 ## Установка
 
-Склонируйте репозиторий и скопируйте папку [`skills/vnezapno-ponyal-vse`](skills/vnezapno-ponyal-vse/) целиком в каталог выбранного агента. Для установки в конкретном проекте используйте указанные пути без `~/`.
+Скачайте [архив скилла](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest/download/vnezapno-ponyal-vse-skill.zip) или склонируйте репозиторий. Скопируйте папку [`skills/vnezapno-ponyal-vse`](skills/vnezapno-ponyal-vse/) целиком в каталог выбранного агента. Для установки в конкретном проекте используйте указанные пути без `~/`.
 
 | Агент | Каталог установки | Как вызвать |
 | --- | --- | --- |
@@ -50,6 +52,7 @@ npm run dev
 
 ```sh
 npm run build
+npm run build:offline
 npx playwright install chromium
 npm test
 npm run screenshots

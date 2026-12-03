@@ -99,7 +99,7 @@ for (const button of languageButtons) {
     clearTimeout(copyTimer)
     document.querySelector('#copy-status').textContent = ''
     locationState.searchParams.set('lang', button.dataset.lang)
-    history.replaceState(null, '', locationState)
+    if (location.protocol !== 'file:') history.replaceState(null, '', locationState)
     setText(button.dataset.lang)
   })
 }
