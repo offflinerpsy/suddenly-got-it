@@ -59,3 +59,13 @@ test('the transcript works without WebGL and the command can be copied', async (
   await page.getByRole('button', { name: '03 Done' }).click()
   await expect(page.locator('.message.result')).toContainText('5 tickets')
 })
+
+test.describe('a browser that is not set to Russian', () => {
+  test.use({ locale: 'en-US' })
+
+  test('lands on English without a query parameter', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Suddenly got it.')
+  })
+})

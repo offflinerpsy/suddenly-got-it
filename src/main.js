@@ -15,7 +15,9 @@ const locationState = new URL(location.href)
 const languageButtons = [...document.querySelectorAll('[data-lang]')]
 const steps = [...document.querySelectorAll('[data-step]')]
 
-let locale = locationState.searchParams.get('lang') === 'en' ? 'en' : 'ru'
+const requestedLang = locationState.searchParams.get('lang')
+const browserLang = (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en'
+let locale = requestedLang === 'en' || requestedLang === 'ru' ? requestedLang : browserLang
 let scene = 0
 let advanceTimer
 let copyTimer
