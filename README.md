@@ -1,56 +1,78 @@
-# Внезапно понял всё.
+# Suddenly Got It
 
-[English](README.en.md) · [Скачать Three.js демо](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest/download/vnezapno-ponyal-vse.html) · [MIT](LICENSE)
+[Русская версия](README.ru.md) · [**Live demo**](https://offflinerpsy.github.io/suddenly-got-it/) · [MIT](LICENSE)
 
-**Скилл для агента, который дошёл до слова «могу» и разбил там лагерь.**
+**Your coding agent got as far as "I can do that" and set up camp.**
 
-Попросили сделать. Он составил план. Попросили сделать по плану. Он предложил начать. На третьем круге у вас уже диссертация по слову «приступить» и по-прежнему ни одного файла.
+You ask for the work. It writes a plan. You ask it to follow the plan. It offers to begin. Three laps later you own a dissertation on getting started and precisely zero files.
 
-`/vnezapno_ponyal_vse` возвращает агента к текущей задаче. Он поднимает из разговора уже данные ответы и разрешения, делает ближайший доступный шаг, проверяет результат и называет конкретный стоп, если упёрся. У мата тут роль звонка в дверь. Нажать на ручку агент должен сам.
+`/vnezapno_ponyal_vse` — "suddenly got it" — puts the task back in motion. The agent re-reads the answers and approvals already sitting in the conversation, takes the next available step, verifies it, and names a concrete blocker if it hits one. Swearing is the doorbell. The agent still turns the handle.
 
-[![Русское демо. Робот у пульта и переписка о двух CSV. После пинка агент показывает итог: 5 билетов.](docs/screenshots/demo-ru.png)](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest)
+[![Live demo: a robot at a console, a chat about two CSVs, and a verified total of five tickets](docs/screenshots/demo-en.png)](https://offflinerpsy.github.io/suddenly-got-it/)
 
-Откройте скачанный HTML в браузере. Анимация, переключение RU/EN и все три сцены работают без сети.
+No install needed — [open the demo](https://offflinerpsy.github.io/suddenly-got-it/). Animation, RU/EN switch, and all three scenes run without a network. A [standalone HTML build](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/vnezapno-ponyal-vse.html) is attached to every release.
 
-## Пинок в действии
+## The kick in action
 
-Вымышленный Музей Луны. На входе [два CSV и локальный конвертер](examples/moon-museum/).
+The Moon Museum is fictional. The demo ships [two CSV files and a local converter](examples/moon-museum/).
 
-> **Куратор.** Сведи два CSV с билетами в `report.json`. Доступ к обоим файлам есть. Проверь итог.
+> **Curator.** Merge the two ticket CSVs into `report.json`. You have access to both files. Verify the total.
 >
-> **Агент.** Могу свести. Подтвердите, пожалуйста, что мне можно открыть оба CSV.
+> **Agent.** I can do that. Please confirm I may open both CSVs.
 >
-> **Куратор.** `/vnezapno_ponyal_vse` Я уже разрешил. Открой файлы, блядь. Луна ждать не будет.
+> **Curator.** `/vnezapno_ponyal_vse` You have my go-ahead. Open the damn files. The Moon isn't getting any younger.
 >
-> **Агент.** Внезапно понял всё. Прочитал оба CSV, записал `report.json` и сверил итог. 5 билетов: «Орбита» — 3, «Кратер» — 2.
+> **Agent.** Suddenly got it. Read both CSVs, wrote `report.json`, and checked the total. 5 tickets: Orbit 3, Crater 2.
 
-«У тебя, блядь, предисловие длиннее задачи. Дай имя файла и чем проверил». В обычной задаче скилл просит уместить итог в одну–три строки. Если входных данных хватает лишь на половину работы, агент подписывает проверенную часть и называет недостающую. Для подробного аудита вывод идёт первым, затем доказательства. [Все 14 реплик на русском и английском](skills/vnezapno-ponyal-vse/references/kick-deck.md).
+"Your fucking preface is longer than the job. Give me the filename and the check you ran." For routine tasks the skill asks for a one-to-three-line result. If the inputs cover only half the job, the agent labels that half and names what is missing. For a detailed audit, the finding comes first and the evidence follows. [All 14 cards in English and Russian](skills/vnezapno-ponyal-vse/references/kick-deck.md).
 
-[Аудит установленного скилла и четыре проверки на живом Codex](docs/skill-audit.md)
+[Installed-skill audit and four reproducible Codex checks](docs/skill-audit.md)
 
-## Установка
+## How this differs from i-have-adhd and caveman
 
-Скачайте [архив скилла](https://github.com/offflinerpsy/vnezapno-ponyal-vse/releases/latest/download/vnezapno-ponyal-vse-skill.zip) или склонируйте репозиторий. Скопируйте папку [`skills/vnezapno-ponyal-vse`](skills/vnezapno-ponyal-vse/) целиком в каталог выбранного агента. Для установки в конкретном проекте используйте указанные пути без `~/`.
+Both are good. Neither solves this problem, because this one is not a verbosity problem.
 
-| Агент | Каталог установки | Как вызвать |
+| | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | [caveman](https://github.com/JuliusBrussee/caveman) | Suddenly Got It |
+| --- | --- | --- | --- |
+| Target | shape of the answer | token bill | the agent's decision to act |
+| Fixes | preamble, recaps, unnumbered steps | long output, fat inputs | repeated approval requests, plan loops |
+| Reuses approvals already given | no | no | yes, explicitly |
+| Ends a loop with a named blocker | no | no | yes |
+| Scope guard | — | — | will not spend an approval you never gave |
+
+Brevity instructions plateau. caveman's own benchmark reports that `/caveman` beats a plain "answer concisely" by only **3%** on output tokens; its real win is on input. So "be shorter" is not the lever here. An agent that has already been told to be concise and still asks permission for the third time is not being verbose — it is stuck on a decision. This skill moves the decision.
+
+## Install
+
+One line, Codex:
+
+```sh
+git clone https://github.com/offflinerpsy/suddenly-got-it.git /tmp/sgi \
+  && mkdir -p ~/.agents/skills \
+  && cp -r /tmp/sgi/skills/vnezapno-ponyal-vse ~/.agents/skills/
+```
+
+Claude Code: same command with `~/.claude/skills/` instead of `~/.agents/skills/`. Or grab the [skill archive](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/vnezapno-ponyal-vse-skill.zip) and drop the folder in by hand. For a project-only install, use the same paths without `~/`.
+
+| Agent | Install directory | Invocation |
 | --- | --- | --- |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | `$vnezapno-ponyal-vse` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `/vnezapno-ponyal-vse` |
-| [Другие агенты с Agent Skills](https://agentskills.io/specification) | Каталог навыков вашего агента | Командой или по имени скилла |
-| Чат со своим форматом | Вставьте содержимое [`SKILL.md`](skills/vnezapno-ponyal-vse/SKILL.md) в активный диалог | Напишите «Внезапно понял всё» и продолжение задачи |
+| [Other Agent Skills clients](https://agentskills.io/specification) | Your agent's skills directory | Its invocation syntax, or the skill name |
+| Any chat | Paste [`SKILL.md`](skills/vnezapno-ponyal-vse/SKILL.md) into the conversation | Say "Suddenly got it" and give the next instruction |
 
-Для написания **`/vnezapno_ponyal_vse`** в Claude Code скопируйте [файл команды](adapters/claude-code/vnezapno_ponyal_vse.md) в `~/.claude/commands/` или `.claude/commands/` проекта. Если команда ещё не появилась, запустите новую сессию из нужного проекта.
+For the original **`/vnezapno_ponyal_vse`** spelling in Claude Code, copy [the command file](adapters/claude-code/vnezapno_ponyal_vse.md) into `~/.claude/commands/` or your project's `.claude/commands/`. If the command is still missing, start a new session from the target project.
 
-## Запуск локально
+## Run locally
 
-Node.js 24 и npm для демо. Скиллу достаточно файлов Markdown.
+Node.js 24 and npm for the demo. The skill itself is Markdown.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Сборка, браузерные проверки и обновление скриншотов
+Build, run browser checks, and refresh the screenshots
 
 ```sh
 npm run build
@@ -60,9 +82,13 @@ npm test
 npm run screenshots
 ```
 
-Воспроизвести расчёт можно с Python 3. Укажите свободное имя для выходного файла.
+Reproduce the total with Python 3. Choose a fresh output filename.
 
 ```sh
 cd examples/moon-museum
 python report.py tickets-am.csv tickets-pm.csv -o report.json
 ```
+
+## License
+
+MIT. The phrase is Russian, the problem is universal.
