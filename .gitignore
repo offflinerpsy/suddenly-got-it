@@ -7,3 +7,4 @@ test-results/
 # prototype
 prototype/node_modules/
 prototype/dist/
+prototype/dist-site/

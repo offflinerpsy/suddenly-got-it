@@ -8,9 +8,9 @@ You ask for the work. It writes a plan. You ask it to follow the plan. It offers
 
 `/vnezapno_ponyal_vse` — "suddenly got it" — stops the wasted work around a task. The agent takes answers from the thread instead of asking again, acts instead of narrating, lists a folder once instead of guessing file names, and returns one to three lines. With no task it asks in one line and touches nothing. Swearing is the doorbell. The agent still turns the handle.
 
-<img src="docs/screenshots/kick.gif" alt="The demo: a stalled agent asks for permission, gets one line, and delivers a verified total of five tickets" width="800">
+[![The 8-bit demo: a boot swings in from the left, the robot is knocked sideways with its arms up](docs/screenshots/kick-8bit.png)](https://offflinerpsy.github.io/suddenly-got-it/)
 
-[Open the live demo](https://offflinerpsy.github.io/suddenly-got-it/) — no install, RU/EN, works offline. A [standalone HTML build](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/vnezapno-ponyal-vse.html) is attached to every release.
+[Open the live demo](https://offflinerpsy.github.io/suddenly-got-it/) — no install, RU/EN. One click plays five scenes in 8-bit: the agent asks, a boot flies in, the robot rattles until bolts and nuts drop out, it remembers everything, and it gets the job done.
 
 ## Two editions, eight languages
 
@@ -102,7 +102,7 @@ npm ci
 npm run dev
 ```
 
-Build, run browser checks, refresh the screenshots and the GIF:
+Build, run browser checks, refresh the screenshots:
 
 ```sh
 npm run build
@@ -110,7 +110,6 @@ npm run build:offline
 npx playwright install chromium
 npm test
 npm run screenshots
-npm run gif
 ```
 
 Reproduce the total with Python 3. Choose a fresh output filename.

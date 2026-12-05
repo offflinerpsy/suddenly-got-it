@@ -10,7 +10,6 @@
     "build:offline": "node scripts/build-offline.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "playwright test",
-    "gif": "node scripts/capture-gif.mjs",
     "audit": "node scripts/audit-skill.mjs",
     "audit:stall": "node scripts/audit-stall.mjs",
     "audit:thread": "node scripts/audit-thread.mjs"
