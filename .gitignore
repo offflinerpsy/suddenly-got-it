@@ -3,3 +3,7 @@ dist/
 playwright-report/
 test-results/
 .handoff.md
+
+# prototype
+prototype/node_modules/
+prototype/dist/
