@@ -206,6 +206,26 @@ h2 { margin: 0; font: 670 clamp(1.1rem, 2.3vw, 1.8rem)/1.2 var(--display); lette
 .demo :focus-visible { outline-color: #ffe28d; outline-offset: 2px; }
 .footer { padding-block: 1.1rem 1.8rem; gap: .7rem; color: var(--quiet); }
 .footer a { padding-block: .35rem; color: var(--rust); text-decoration: none; }
+.install {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .6rem;
+  padding: .2rem .25rem .2rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .38rem;
+  background: #faf6ea;
+  font: 500 .7rem/1.45 var(--mono);
+}
+.install button {
+  min-height: 2rem;
+  border: 0;
+  border-radius: .22rem;
+  padding: .35rem .55rem;
+  background: #e6decc;
+  color: var(--ink);
+}
+.install button:hover { background: #dbcfb8; }
 .sr-only {
   position: absolute;
   width: 1px;

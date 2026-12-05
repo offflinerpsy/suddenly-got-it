@@ -1,16 +1,38 @@
 # Внезапно понял всё.
 
-[English](README.md) · [**Живое демо**](https://offflinerpsy.github.io/suddenly-got-it/) · [Скачать HTML](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/vnezapno-ponyal-vse.html) · [MIT](LICENSE)
+[![skills.sh](https://skills.sh/b/offflinerpsy/suddenly-got-it)](https://skills.sh/offflinerpsy/suddenly-got-it) [![License: MIT](https://img.shields.io/badge/License-MIT-333.svg)](LICENSE) [English](README.md) · [**Живое демо**](https://offflinerpsy.github.io/suddenly-got-it/) · [Скачать HTML](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/vnezapno-ponyal-vse.html) · [MIT](LICENSE)
 
 **Скилл для агента, который дошёл до слова «могу» и разбил там лагерь.**
 
-Попросили сделать. Он составил план. Попросили сделать по плану. Он предложил начать. На третьем круге у вас уже диссертация по слову «приступить» и по-прежнему ни одного файла.
+Попросили сделать. Он составил план. Попросили сделать по плану. Он предложил начать. На третьем круге у вас уже диссертация по слову «приступить» и по-прежнему ни одного файла. Или он задаёт вопрос, на который вы ответили двумя сообщениями выше, и вы платите за этот круг токенами.
 
 `/vnezapno_ponyal_vse` возвращает агента к текущей задаче. Он поднимает из разговора уже данные ответы и разрешения, делает ближайший доступный шаг, проверяет результат и называет конкретный стоп, если упёрся. У мата тут роль звонка в дверь. Нажать на ручку агент должен сам.
 
-[![Русское демо. Робот у пульта и переписка о двух CSV. После пинка агент показывает итог: 5 билетов.](docs/screenshots/demo-ru.png)](https://github.com/offflinerpsy/suddenly-got-it/releases/latest)
+<img src="docs/screenshots/kick.gif" alt="Демо: агент просит подтверждение, получает одну строку и выдаёт проверенный итог: 5 билетов" width="800">
 
-Откройте скачанный HTML в браузере. Анимация, переключение RU/EN и все три сцены работают без сети.
+[Откройте живое демо](https://offflinerpsy.github.io/suddenly-got-it/) — без установки, RU/EN, работает офлайн. [Автономная HTML-сборка](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/vnezapno-ponyal-vse.html) приложена к каждому релизу.
+
+## Две редакции, восемь языков
+
+Инструкции одинаковые. Разница только в строках, которые вы вставляете.
+
+| | Оригинал · [`vnezapno-ponyal-vse`](skills/vnezapno-ponyal-vse/SKILL.md) | Рабочая · [`suddenly-got-it`](skills/suddenly-got-it/SKILL.md) |
+| --- | --- | --- |
+| Колода | [Реплики с зубами](skills/vnezapno-ponyal-vse/references/kick-deck.md) | [Те же ходы, без мата](skills/suddenly-got-it/references/kick-deck.md) |
+| Кому | личные проекты, ночные репозитории | рабочий чат, общие репозитории, маркетплейсы |
+| Вызов | `/vnezapno_ponyal_vse`, `$vnezapno-ponyal-vse` | «внезапно понял всё», `$suddenly-got-it` |
+
+В каждой колоде 15 реплик на **русском, английском, испанском, португальском, немецком, французском, китайском и японском**. Сам скилл не привязан к языку: он отвечает на языке пользователя и открывает колоду, только если попросить реплику. [Предложить реплику](https://github.com/offflinerpsy/suddenly-got-it/issues/new?template=kick.yml) можно на любом языке.
+
+## Почему работает
+
+Застревание — не проблема многословия, и «отвечай кратко» его не лечит. Скилл двигает пять решений:
+
+1. **Переписка уже ответила на большинство.** Прежде чем спросить, выбрать имя файла или формат, найдите слово пользователя об этом выше в переписке. Используйте именно это значение, даже если значение по умолчанию подсказывает другое. Спрашивать можно, только если в переписке ответа нет и выбор за пользователем.
+2. **Первое полезное действие.** Переиспользовать разрешение, уже данное для этой цели. Если следующий шаг ясен, вызывать инструмент.
+3. **Менять подход по доказательствам.** Файла нет, команда упала, версия под сомнением: прочитать диагностику и один раз пойти принципиально другим путём.
+4. **Держать исходные рамки.** Правка может переиспользовать разрешение. Она не даёт нового доступа и не принимает необратимое решение за пользователя.
+5. **Результат, который легко прочитать.** Одна–три строки для обычной работы, сначала итог и доказательство. Глубина только по запросу.
 
 ## Пинок в действии
 
@@ -24,10 +46,6 @@
 >
 > **Агент.** Внезапно понял всё. Прочитал оба CSV, записал `report.json` и сверил итог. 5 билетов: «Орбита» — 3, «Кратер» — 2.
 
-«У тебя, блядь, предисловие длиннее задачи. Дай имя файла и чем проверил». В обычной задаче скилл просит уместить итог в одну–три строки. Если входных данных хватает лишь на половину работы, агент подписывает проверенную часть и называет недостающую. Для подробного аудита вывод идёт первым, затем доказательства. [Все 14 реплик на русском и английском](skills/vnezapno-ponyal-vse/references/kick-deck.md).
-
-[Аудит установленного скилла и четыре проверки на живом Codex](docs/skill-audit.md)
-
 ## Чем отличается от i-have-adhd и caveman
 
 Оба хороши, но решают не эту задачу — потому что дело не в многословии.
@@ -35,33 +53,46 @@
 | | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | [caveman](https://github.com/JuliusBrussee/caveman) | Внезапно понял всё |
 | --- | --- | --- | --- |
 | Цель | форма ответа | расход токенов | решение агента начать |
-| Лечит | преамбулы, пересказы, шаги без нумерации | длинный вывод, толстый вход | повторные запросы разрешения, круги планов |
+| Лечит | преамбулы, пересказы, шаги без нумерации | длинный вывод, толстый вход | повторные запросы разрешения, круги планов, вопросы на уже решённое |
 | Переиспользует уже данные разрешения | нет | нет | да, явно |
+| Берёт ответ из переписки, а не спрашивает | нет | нет | да |
 | Заканчивает цикл названным блокером | нет | нет | да |
 | Границы | — | — | не потратит разрешение, которого вы не давали |
 
 Просьбы «короче» упираются в потолок: по собственному бенчмарку caveman, `/caveman` обходит обычное «answer concisely» всего на **3%** вывода. Агент, которому уже сказали быть кратким и который всё равно третий раз спрашивает разрешение, не многословен — он застрял на решении. Скилл двигает решение.
 
+[Аудит на живых агентах: что измеряли и как повторить](docs/skill-audit.ru.md)
+
 ## Установка
 
-Одной строкой, Codex:
+Любой агент, одной строкой. CLI сам спросит, какая редакция и для каких агентов:
+
+```sh
+npx skills add offflinerpsy/suddenly-got-it
+```
+
+**Claude Code** как плагин:
+
+```
+/plugin install suddenly-got-it --marketplace offflinerpsy/suddenly-got-it
+```
+
+**Codex** и всё остальное, что читает `~/.agents/skills/`:
 
 ```sh
 git clone https://github.com/offflinerpsy/suddenly-got-it.git /tmp/sgi \
   && mkdir -p ~/.agents/skills \
-  && cp -r /tmp/sgi/skills/vnezapno-ponyal-vse ~/.agents/skills/
+  && cp -r /tmp/sgi/skills/* ~/.agents/skills/
 ```
 
-Claude Code: та же команда с `~/.claude/skills/` вместо `~/.agents/skills/`. Или возьмите [архив скилла](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/vnezapno-ponyal-vse-skill.zip) и скопируйте папку руками. Для установки в конкретном проекте используйте те же пути без `~/`.
+| Агент | Каталог установки | Оригинал | Рабочая |
+| --- | --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | `$vnezapno-ponyal-vse` | `$suddenly-got-it` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `/vnezapno-ponyal-vse` | `/suddenly-got-it` |
+| [Другие агенты с Agent Skills](https://agentskills.io/specification) | Каталог навыков вашего агента | Командой или по имени скилла | Командой или по имени скилла |
+| Чат со своим форматом | Вставьте [`SKILL.md`](skills/suddenly-got-it/SKILL.md) в активный диалог | Напишите «Внезапно понял всё» и продолжение задачи | — |
 
-| Агент | Каталог установки | Как вызвать |
-| --- | --- | --- |
-| [Codex](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills/` | `$vnezapno-ponyal-vse` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `/vnezapno-ponyal-vse` |
-| [Другие агенты с Agent Skills](https://agentskills.io/specification) | Каталог навыков вашего агента | Командой или по имени скилла |
-| Чат со своим форматом | Вставьте содержимое [`SKILL.md`](skills/vnezapno-ponyal-vse/SKILL.md) в активный диалог | Напишите «Внезапно понял всё» и продолжение задачи |
-
-Для написания **`/vnezapno_ponyal_vse`** в Claude Code скопируйте [файл команды](adapters/claude-code/vnezapno_ponyal_vse.md) в `~/.claude/commands/` или `.claude/commands/` проекта. Если команда ещё не появилась, запустите новую сессию из нужного проекта.
+Для написания **`/vnezapno_ponyal_vse`** в Claude Code скопируйте [файл команды](commands/vnezapno_ponyal_vse.md) в `~/.claude/commands/` или `.claude/commands/` проекта. Для установки в конкретном проекте используйте те же пути без `~/`. Или возьмите архив — [оригинал](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/vnezapno-ponyal-vse-skill.zip) или [рабочую редакцию](https://github.com/offflinerpsy/suddenly-got-it/releases/latest/download/suddenly-got-it-skill.zip) — и скопируйте папку руками.
 
 ## Запуск локально
 
@@ -72,7 +103,7 @@ npm ci
 npm run dev
 ```
 
-Сборка, браузерные проверки и обновление скриншотов
+Сборка, браузерные проверки, обновление скриншотов и GIF
 
 ```sh
 npm run build
@@ -80,6 +111,7 @@ npm run build:offline
 npx playwright install chromium
 npm test
 npm run screenshots
+npm run gif
 ```
 
 Воспроизвести расчёт можно с Python 3. Укажите свободное имя для выходного файла.
@@ -88,3 +120,9 @@ npm run screenshots
 cd examples/moon-museum
 python report.py tickets-am.csv tickets-pm.csv -o report.json
 ```
+
+## Лицензия
+
+MIT. Фраза русская, проблема универсальная.
+
+Если это сэкономило вам круг, звезда покажет следующему, что работает.

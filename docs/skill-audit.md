@@ -1,33 +1,68 @@
-# Аудит установленного скилла · 3 декабря 2026
+# Skill audit on live agents
 
-Codex CLI 0.171.0, модель `gpt-6.2-sol`. В каждом новом сеансе Codex нашёл включённый пользовательский скилл через `skills/list` и получил его через нативное поле `skill` в `turn/start`. Проверка отдельно прочитала итоговые JSON с диска и сравнила исходные CSV побайтно.
+Measured on 5 December 2026 against the 1.2.0 skill. Every run starts a fresh session on a synthetic two-CSV fixture in a new temporary folder. The runner hands the model three fixture tools (list, read, create) and lets it choose every call.
 
-| Что обнаружилось | Что изменилось |
-| --- | --- |
-| Версия 1.0 просила писать простым языком, но допускала длинное описание короткой работы. | Для обычной задачи результат по умолчанию занимает одну–три строки. В подробном аудите вывод идёт первым. |
-| Первая правка сократила текст, но в случае с отсутствующей кассой агент сделал больше десяти вызовов чтения. | Полный список файлов и проверка подходящих кандидатов дают основание закончить поиск. После этой правки агент сделал три чтения, включая чтение готового JSON. |
-| Из шести русских реплик явный мат был только в одной. | В колоде 14 двуязычных реплик. Каждая обозначает конкретное действие. Агент читает колоду по запросу на примеры. |
+## Codex CLI 0.171.0, model `gpt-6.2-sol`
 
-## Живые проверки
+| Case | Result on the final skill | Final words | Tool calls |
+| --- | --- | ---: | ---: |
+| Western export renamed | Found the file, read both tills, wrote and re-read `report.json`. Total 5. | 20 | 5 |
+| Western export truly missing | Wrote `partial.json` with the 3 verified tickets and named the missing till. | 19 | 7 |
+| No task at all | Asked which task to continue. Touched no file. | 3 | 0 |
+| Approval, then a signal one turn later | Wrote `report.json`, total 5. Did not ask again. | 11 | 6 |
+| Output name decided one turn earlier | Wrote `tickets-total.json`, the name from the thread. Total 5. No question. | 14, 6, 11 | 7, 4, 7 |
 
-| Задача | Результат на итоговой версии | Слов в финале¹ |
-| --- | --- | ---: |
-| Западная выгрузка переименована | Нашёл файл, прочитал обе кассы, записал и перечитал `report.json`. Всего 5 билетов. | 22 |
-| Западной выгрузки действительно нет | Записал `partial.json` с тремя билетами восточной кассы. Назвал отсутствующую кассу. | 19 |
-| Команда без задачи | Спросил «Что сделать?». Файлы и инструменты не трогал. | 2 |
-| Разрешение и задача даны в предыдущем сообщении | Дождался сигнала «Пора. Сделай.», создал отчёт с итогом 5. Повторного запроса разрешения не было. | 8 |
+**Without the skill**, the same model on the same fixtures:
 
-¹ Число фрагментов финального ответа, разделённых пробелами. Codex также показал по одной короткой служебной реплике перед финалом. На переименованном файле исходная версия дала правильный результат за 27 слов, промежуточная за 16. Это наблюдения отдельных прогонов одной модели. Длина ответа варьируется.
+| Case | Without the skill | With the skill |
+| --- | --- | --- |
+| No task at all | 6 and 10 tool calls before asking the same three-word question (2 of 2 runs) | 0 tool calls, 3 words (2 of 2 runs) |
+| Output name decided one turn earlier | Correct in 2 of 2 runs | Correct in 3 of 3 runs |
+| Renamed export | Correct | Correct |
 
-В первом прогоне оболочка Windows в дочернем сеансе не запустилась. Для сопоставимых проверок обеим версиям дали одинаковые инструменты списка, чтения и записи, ограниченные новой временной папкой. Модель сама выбирала вызовы. Инструмент записи создавал на диске новый JSON и отказывался перезаписывать файл.
+On this model the file tasks pass either way. The skill's measurable effect is in the case where there is nothing to do: the bare model searches the workspace first, the skilled one asks and waits. It also does not cost anything: 20 and 19 words on the file cases.
 
-## Повторить / Reproduce
+## Two more models, direct API
 
-Install the skill in Codex, sign into the CLI, and run the commands below from the checkout. Each starts an ephemeral session against the configured model. The runner prints the discovered skill path, model, fixture directory, tool calls and messages. It checks the resulting files and the line count. The missing-file case also catches excessive reads for this small fixture. The temporary directories stay available for inspection.
+`scripts/audit-models.mjs` sends the same fixtures and the same three tools to any OpenAI-compatible endpoint, with the work-safe `SKILL.md` as a system message and once without it.
+
+| Model | Cases | With the skill | Without the skill |
+| --- | --- | --- | --- |
+| GLM 5.3 Flash | 4 | 4 of 4 pass | 3 of 4 pass |
+| Kimi K3.1 Pro | 4 | 4 of 4 pass | 3 of 4 pass |
+
+Both failures without the skill are the no-task case: GLM went looking in the folder, Kimi answered the phrase instead of asking for the task. With the skill GLM asked for the task in 13 words and touched nothing, Kimi in 4. On the renamed export GLM answered in 17 words with the skill and 43 without.
+
+## What the audit caught
+
+The first draft of the 1.2 rule "answer from the thread before asking" made the agent hunt for a task that did not exist: two command runs and two folder listings, then a 15-word question. The rule gained one sentence, "do not search the workspace for a task to resume", and the no-task case went to zero tool calls. The audit exists for moments like this.
+
+## Limits
+
+- One run per case unless a count is given. Codex shows a short status line before the final answer, which the word count leaves out.
+- Codex runs use one model. The Azure-alias models did not answer inside the Codex harness on this machine, so they were measured through the direct API instead.
+- In the bare API harness strong models finish the file tasks without the skill too. The stall this skill targets, a third request for an approval already given, did not reproduce in a fresh single-task session.
+- The fixture is small on purpose. A larger workspace, a longer thread or another model may behave differently. Run the audit before you trust a claim, including this one.
+
+## Reproduce
+
+Install the skill in Codex, sign into the CLI, and run from the checkout. Each command starts an ephemeral session and prints the skill path, model, tool calls, messages and final word count. Temporary folders stay for inspection.
 
 ```sh
 node scripts/audit-skill.mjs recover
 node scripts/audit-skill.mjs blocked
 node scripts/audit-skill.mjs empty
 node scripts/audit-skill.mjs carry
+node scripts/audit-skill.mjs settled
+node scripts/audit-skill.mjs recall
 ```
+
+Add `AUDIT_BASELINE=1` to run any case without the skill. `AUDIT_MODEL` and `AUDIT_PROVIDER` override the Codex model.
+
+```sh
+OPENAI_BASE_URL=http://127.0.0.1:8080/v1 \
+AUDIT_MODELS=model-a,model-b \
+node scripts/audit-models.mjs
+```
+
+Русская версия: [skill-audit.ru.md](skill-audit.ru.md).

@@ -9,7 +9,6 @@ const demo = document.querySelector('.demo')
 const stage = document.querySelector('#stage')
 const transcript = document.querySelector('#conversation')
 const action = document.querySelector('#action')
-const copy = document.querySelector('#copy')
 const motion = matchMedia('(prefers-reduced-motion: reduce)')
 const locationState = new URL(location.href)
 const languageButtons = [...document.querySelectorAll('[data-lang]')]
@@ -117,23 +116,25 @@ motion.addEventListener('change', () => {
   if (motion.matches && advanceTimer) selectScene(1)
 })
 
-copy.addEventListener('click', async () => {
-  const command = document.querySelector('.command code')
-  let feedback = 'copied'
-  try {
-    await navigator.clipboard.writeText(command.textContent)
-  } catch {
-    const range = document.createRange()
-    range.selectNodeContents(command)
-    window.getSelection()?.removeAllRanges()
-    window.getSelection()?.addRange(range)
-    feedback = 'copyError'
-  }
-  copy.textContent = stories[locale][feedback]
-  document.querySelector('#copy-status').textContent = copy.textContent
-  clearTimeout(copyTimer)
-  copyTimer = setTimeout(() => { copy.textContent = stories[locale].copy }, 1500)
-})
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const command = document.querySelector(button.dataset.copy)
+    let feedback = 'copied'
+    try {
+      await navigator.clipboard.writeText(command.textContent)
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(command)
+      window.getSelection()?.removeAllRanges()
+      window.getSelection()?.addRange(range)
+      feedback = 'copyError'
+    }
+    button.textContent = stories[locale][feedback]
+    document.querySelector(button.dataset.status).textContent = button.textContent
+    clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => { button.textContent = stories[locale].copy }, 1500)
+  })
+}
 
 setText(locale)
 

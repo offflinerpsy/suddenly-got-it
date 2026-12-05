@@ -1,6 +1,6 @@
 {
-  "name": "vnezapno-ponyal-vse",
-  "version": "1.1.1",
+  "name": "suddenly-got-it",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -10,7 +10,8 @@
     "build:offline": "node scripts/build-offline.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "test": "playwright test",
-    "screenshots": "node scripts/capture.mjs"
+    "gif": "node scripts/capture-gif.mjs",
+    "audit": "node scripts/audit-skill.mjs"
   },
   "dependencies": {
     "@fontsource-variable/unbounded": "5.3.0",

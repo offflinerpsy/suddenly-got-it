@@ -1,0 +1,36 @@
+---
+name: Propose a kick
+about: Add a line to the kick deck, in any language
+title: "[kick] <language>: the stall in three words"
+labels: ["kick-deck"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [kick deck](https://github.com/offflinerpsy/suddenly-got-it/blob/main/skills/vnezapno-ponyal-vse/references/kick-deck.md) holds one line per way an agent stalls. Every card names a next move. Add yours.
+  - type: input
+    id: stall
+    attributes:
+      label: When does the agent stall?
+      description: The situation, in a few words. Duplicate approval, wall of text, blind retry...
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      placeholder: es, pt, de, fr, zh, ja, ko, tr...
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Original edition (the line with teeth)
+    validations:
+      required: true
+  - type: textarea
+    id: clean
+    attributes:
+      label: Work-safe edition (same move, no profanity)
+    validations:
+      required: true

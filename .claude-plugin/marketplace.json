@@ -1,0 +1,14 @@
+{
+  "name": "suddenly-got-it",
+  "description": "A skill for coding agents that stall before starting.",
+  "owner": {
+    "name": "offflinerpsy"
+  },
+  "plugins": [
+    {
+      "name": "suddenly-got-it",
+      "source": "./",
+      "description": "Resumes a stalled task: reuses approvals already given, answers from the thread, acts. Original and work-safe edition, 8 languages."
+    }
+  ]
+}

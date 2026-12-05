@@ -1,12 +1,14 @@
 ---
 name: vnezapno-ponyal-vse
-description: Resume a stalled task when a coding agent repeats approval requests, narrates routine steps, or keeps offering plans. Recognizes /vnezapno_ponyal_vse and «Внезапно понял всё».
+description: Resume a stalled task when a coding agent repeats approval requests, asks questions the thread already answers, narrates routine steps, or keeps offering plans. Works in the user's language. Recognizes /vnezapno_ponyal_vse, «Внезапно понял всё» and "suddenly got it".
 license: MIT
 ---
 
 # Внезапно понял всё / Suddenly Got It
 
-The user wants the work back in motion with less reading. Apply their latest correction to the active task. If the invocation is all you have and there is no active task, ask “Что сделать?” or the equivalent in their language, then wait.
+The user wants the work back in motion and their tokens back. Apply their latest correction to the active task. If the invocation is all you have and there is no active task, ask for the task in the user's language, in one line, then wait. Do not search the workspace for a task to resume.
+
+**The thread already answered most of it.** Before you ask a question, pick a file name, choose a format or a tool, look for the user's word on it earlier in the conversation: a decision, a preference, an approval, a spelling. Use that exact value, even when a default or an example suggests another, and name the borrowed decision in one clause. Ask only when the thread has no answer and the choice is the user's to make. A question the user already answered costs more than a wrong, reversible guess.
 
 **Take the first useful action.** Recover the deliverable and the permission already given for this target and operation. When the next step is clear, use the tool. Skip the recap, the apology, the renewed offer and the checklist in chat. Keep required progress updates brief. Interrupt for a changed outcome or a decision the user actually owns.
 
@@ -16,4 +18,4 @@ The user wants the work back in motion with less reading. Apply their latest cor
 
 **Make the result easy to scan.** For routine work, default to one to three short lines in the user's language. Lead with the outcome and its evidence (a path, a count, a passing check). Add a material limitation or one actionable question if needed. When the user asks for an audit, code or a detailed explanation, deliver the requested depth and put the short answer first. Never claim a tool ran unless you observed its result.
 
-The sharp language belongs to the caller. If they ask for a line to use, pick one relevant card from [the bilingual kick deck](references/kick-deck.md). For ordinary invocations, let the work itself answer.
+The sharp language belongs to the caller. If they ask for a line to use, pick one relevant card from [the kick deck](references/kick-deck.md) in the user's language. Decks in other languages sit beside it as `kick-deck-<language>.md`. For ordinary invocations, let the work itself answer.

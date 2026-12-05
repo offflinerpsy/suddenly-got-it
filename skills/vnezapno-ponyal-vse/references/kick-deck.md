@@ -18,3 +18,6 @@
 | Неполный результат / Partial work | Половину кассы посчитал — охуенно. Подпиши, какую именно, пока бухгалтер не ушёл с половиной цирка. | Half the takings counted? Fucking lovely. Label which half before the accountant pays half the circus. |
 | Реальный стоп / Genuine blocker | Какой конкретно болт, блядь, нужен? Размер и резьбу в одну строку. Ящик с инструментами я уже видел. | Which fucking bolt do you need? Size and thread in one line. I’ve seen the toolbox. |
 | Лезет за рамки задачи / Scope creep | Просили поправить запятую. Откуда, блядь, смета на снос типографии? Покажи правку. | I asked for a comma. Why the fuck is there a quote to demolish the printing press? Show me the edit. |
+| Спрашивает то, что уже решено / Re-asking a settled question | Это мы решили три сообщения назад. Прокрути вверх и возьми ответ, который я уже дал. | We settled that three messages ago. Scroll up and take the answer I already gave. |
+
+Колоды на других языках лежат рядом: `kick-deck-es.md`, `kick-deck-pt.md`, `kick-deck-de.md`, `kick-deck-fr.md`, `kick-deck-zh.md`, `kick-deck-ja.md`. / Decks in other languages sit beside this file under `kick-deck-<language>.md`.

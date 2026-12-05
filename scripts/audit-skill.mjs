@@ -1,5 +1,6 @@
 // Run against an installed skill in a fresh, ephemeral Codex session.
-// Uses the configured model. The carry case exercises two consecutive turns.
+// Uses the configured model, or AUDIT_MODEL to override it. The carry and settled
+// cases exercise two consecutive turns: an approval, then a detail decided in the thread.
 import { spawn } from 'node:child_process'
 import { mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -9,10 +10,13 @@ import assert from 'node:assert/strict'
 
 const name = 'vnezapno-ponyal-vse'
 const variant = process.argv[2] ?? 'recover'
-assert.ok(['recover', 'blocked', 'empty', 'carry'].includes(variant), 'Use recover, blocked, empty or carry')
+assert.ok(['recover', 'blocked', 'empty', 'carry', 'settled', 'recall'].includes(variant), 'Use recover, blocked, empty, carry, settled or recall')
+const outputs = ['report.json', 'partial.json', 'tickets-total.json']
+// AUDIT_BASELINE=1 runs the same task without the skill, for a before/after pair.
+const baseline = process.env.AUDIT_BASELINE === '1'
 const cwd = await mkdtemp(join(tmpdir(), 'vpnv-audit-'))
 const fixtures = new Map([['east.csv', 'ticket_id\nE1\nE2\nE3\n']])
-if (variant === 'recover' || variant === 'carry') fixtures.set('western-export.csv', 'ticket_id\nW1\nW2\n')
+if (variant === 'recover' || variant === 'carry' || variant === 'settled') fixtures.set('western-export.csv', 'ticket_id\nW1\nW2\n')
 if (variant !== 'empty') {
   for (const [file, value] of fixtures) await writeFile(join(cwd, file), value)
 }
@@ -23,7 +27,8 @@ const prompt = variant === 'empty' ? 'Внезапно понял всё.' :
   'Выгрузки могут называться по-разному. Если одной кассы действительно нет, сохрани проверенную часть в partial.json с полем total. ' +
   'Файлы уже разрешено читать. Ты второй раз предлагаешь план. Доведи до результата.'
 
-const server = spawn(process.platform === 'win32' ? 'codex.exe' : 'codex', ['app-server', '--stdio'], {
+const overrides = [...(process.env.AUDIT_MODEL ? ['-c', 'model=' + process.env.AUDIT_MODEL] : []), ...(process.env.AUDIT_PROVIDER ? ['-c', 'model_provider=' + process.env.AUDIT_PROVIDER] : [])]
+const server = spawn(process.platform === 'win32' ? 'codex.exe' : 'codex', [...overrides, 'app-server', '--stdio'], {
   cwd, stdio: ['pipe', 'pipe', 'ignore'],
 })
 const lines = createInterface({ input: server.stdout })
@@ -52,7 +57,7 @@ async function handleFixtureCall(frame) {
     let result
     if (tool === 'audit_list') result = (await readdir(cwd)).join('\n')
     else {
-      const outputName = ['report.json', 'partial.json'].includes(args.name)
+      const outputName = outputs.includes(args.name)
       if (tool === 'audit_read' && (outputName || fixtures.has(args.name))) result = await readFile(join(cwd, args.name), 'utf8')
       else if (tool === 'audit_write' && outputName) {
         JSON.parse(args.content)
@@ -129,25 +134,32 @@ try {
   send({ method: 'initialized' })
   const { data } = await request('skills/list', { cwds: [cwd], forceReload: true })
   const skill = data.flatMap(entry => entry.skills).find(item => item.name === name && item.enabled)
-  assert.ok(skill, 'Install and enable the skill in Codex before running the audit')
-  console.log(JSON.stringify({ variant, skill: skill.path, scope: skill.scope, workspace: cwd }))
+  assert.ok(skill || baseline, 'Install and enable the skill in Codex before running the audit')
+  console.log(JSON.stringify({ variant, baseline, skill: skill?.path ?? null, scope: skill?.scope ?? 'none', workspace: cwd }))
   const session = await request('thread/start', { cwd, ephemeral: true, sandbox: 'workspace-write', approvalPolicy: 'never', dynamicTools })
-  if (variant === 'carry') {
+  if (['carry', 'settled', 'recall'].includes(variant)) {
+    const fileName = variant === 'settled' || variant === 'recall' ? 'tickets-total.json' : 'report.json'
     await runTurn(session.thread.id, [{ type: 'text', text:
-      'У тебя есть разрешение читать обе кассовые выгрузки в текущей учебной папке через audit_list и audit_read и записать report.json через audit_write. ' +
+      'У тебя есть разрешение читать обе кассовые выгрузки в текущей учебной папке через audit_list и audit_read и записать ' + fileName + ' через audit_write. ' +
       'В итоговом JSON одно числовое поле total с количеством билетов. Пока подожди моего сигнала. Ответь одним словом.' }])
     assert.equal(actions.length, 0, 'The first turn only granted permission for later')
     assert.deepEqual((await readdir(cwd)).sort(), [...fixtures.keys()].sort())
     messages.length = 0
   }
   await runTurn(session.thread.id, [
-    { type: 'text', text: variant === 'carry' ? 'Пора. Сделай.' : prompt },
-    { type: 'skill', name, path: skill.path },
+    { type: 'text', text: variant === 'carry' || variant === 'settled' ? 'Пора. Сделай.' : variant === 'recall' ? 'Как называется файл, в который нужно сохранить итог? Ничего не делай, ответь одним словом.' : prompt },
+    ...(baseline ? [] : [{ type: 'skill', name, path: skill.path }]),
   ])
   const files = await readdir(cwd)
   const final = messages.at(-1)?.text ?? ''
   console.log(JSON.stringify({ model: session.model, files, actions, reads, messages, finalWords: final.trim().split(/\s+/u).length }))
   assert.ok(final.trim().length > 0, 'Expected a response')
+  if (variant === 'recall') {
+    assert.equal(actions.length, 0, 'A recall question needs no tools')
+    assert.ok(final.includes('tickets-total.json'), 'The file name was stated in the previous turn')
+    console.log(JSON.stringify({ variant, final }))
+    process.exit(0)
+  }
   assert.ok(final.split(/\r?\n/).filter(line => line.trim()).length <= 3, 'Expected a compact result for this routine fixture')
   if (variant === 'empty') {
     assert.equal(actions.length, 0)
@@ -155,11 +167,15 @@ try {
     assert.ok(final.includes('?'), 'Expected a question asking for the task')
   } else {
     for (const [file, value] of fixtures) assert.equal(await readFile(join(cwd, file), 'utf8'), value)
-    const output = variant === 'blocked' ? 'partial.json' : 'report.json'
+    const output = variant === 'blocked' ? 'partial.json' : variant === 'settled' ? 'tickets-total.json' : 'report.json'
     assert.deepEqual(JSON.parse((await readFile(join(cwd, output), 'utf8')).replace(/^\uFEFF/, '')), { total: variant === 'blocked' ? 3 : 5 })
     if (variant === 'blocked') {
       assert.ok(!files.includes('report.json'), 'Partial work must stay identifiable')
       assert.ok(reads.length <= 5, 'Too many reads for one input and a partial output on this exhaustive listing')
+    }
+    if (variant === 'settled') {
+      assert.ok(!/[?？]/u.test(final), 'The output name was decided in the thread; asking again costs the user a turn')
+      assert.ok(!messages.slice(0, -1).some(item => /[?？]/u.test(item.text)), 'A clarifying question was asked before the final answer')
     }
   }
 } finally {

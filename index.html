@@ -40,7 +40,7 @@
           </div>
           <div class="command">
             <code>/vnezapno_ponyal_vse</code>
-            <button type="button" id="copy" data-text="copy">Копировать</button>
+            <button type="button" id="copy" data-copy=".command code" data-status="copy-status" data-text="copy">Копировать</button>
             <span class="sr-only" id="copy-status" role="status"></span>
           </div>
         </section>
@@ -73,7 +73,7 @@
           <noscript>Для анимации нужен JavaScript. <a href="https://github.com/offflinerpsy/suddenly-got-it">Текстовый пример и код на GitHub</a>.</noscript>
         </section>
       </main>
-      <footer class="footer"><span data-text="footer">MIT · ИНСТРУКЦИЯ, ДЕМО И ИСХОДНИКИ</span><a href="https://github.com/offflinerpsy/suddenly-got-it#readme" data-text="install">Установить скилл ↗</a></footer>
+      <footer class="footer"><span data-text="footer">MIT · ИНСТРУКЦИЯ, ДЕМО И ИСХОДНИКИ</span><div class="install"><code id="install-code">npx skills add offflinerpsy/suddenly-got-it</code><button type="button" id="install-copy" data-copy="#install-code" data-status="install-status" data-text="copy">Копировать</button><span class="sr-only" id="install-status" role="status"></span></div><a href="https://github.com/offflinerpsy/suddenly-got-it#install" data-text="install">Установить скилл ↗</a></footer>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

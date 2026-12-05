@@ -1,0 +1,17 @@
+{
+  "name": "suddenly-got-it",
+  "version": "1.2.0",
+  "description": "Resumes a stalled coding-agent task: reuses approvals already given, answers obvious questions from the thread, acts instead of planning again. Two editions: original and work-safe.",
+  "author": {
+    "name": "offflinerpsy"
+  },
+  "license": "MIT",
+  "homepage": "https://offflinerpsy.github.io/suddenly-got-it/",
+  "repository": "https://github.com/offflinerpsy/suddenly-got-it",
+  "keywords": [
+    "agent-skills",
+    "coding-agent",
+    "codex",
+    "productivity"
+  ]
+}
