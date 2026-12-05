@@ -83,7 +83,7 @@ The Codex rows took two fixes to be worth anything. The first runner replayed th
 
 This does not mean the stall never happens to people. It means we cannot produce it on demand and must not promise to fix it. The README now says what was measured instead: zero tool calls when there is no task, three reads instead of nine when an input is missing.
 
-The rewrite that followed cut the core by 20%. The first cut dropped the "exhaustive listing" sentence and the model made nine blind reads of invented file names after a folder listing had already shown the file was absent. The sentence "list the folder once and check the plausible candidates, then stop guessing names" brought it back to three reads in 3 of 3 runs. The audit caught the same kind of regression twice in one day, both times in text written to be shorter.
+The rewrite that followed cut the core by 20%. The first cut dropped the "exhaustive listing" sentence and the model made nine blind reads of invented file names after a folder listing had already shown the file was absent. The sentence "list the folder once and check the plausible candidates, then stop guessing names" brought it back to three reads in 3 of 3 runs. In each of those three runs the final answer also named the missing till: "не нашёл", "отсутствует", "недоступен". The audit caught the same kind of regression twice in one day, both times in text written to be shorter.
 
 New runners:
 
