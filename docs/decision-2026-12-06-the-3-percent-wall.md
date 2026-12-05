@@ -8,10 +8,10 @@ How would a strong engineer have handled this task? What would they have reached
 
 | Fact | Source |
 | --- | --- |
-| 13 bench sessions, 19 saved files for one case (`loops`), 0 commits | `ls /tmp/bench` |
+| 13 bench sessions, 19 saved files for one case (`loops`), 0 commits when this note was begun, two by its end | `ls /tmp/bench`, `git log` |
 | 1 new rule tested, rewritten once; 8 of 9 paragraphs identical between draft A and draft B | `drafts/A-once.md`, `drafts/B-read-the-file.md` |
-| The first 48-run baseline was thrown away: the bench ran on PowerShell while models sent Unix commands | saved `results` in later rows show `ls -la` failing |
-| The second was thrown away: a 24 s suite against a 30 s command cut-off timed out under load and the model re-ran it | `timings` in `b3-loops-glm.jsonl`, 4 of 12 suite launches at 30.0 s |
+| The first 48-run baseline was thrown away: the bench ran on PowerShell while models sent Unix commands | the probe run of 5 December, in the session transcript. No saved file holds it: tool results were first saved in `b2-loops.jsonl`, and only 3 of 13 saved files carry them |
+| The second was thrown away: a 24 s suite against a 30 s command cut-off timed out under load and the model re-ran it | `timings` in `b3-loops-glm.jsonl`: 4 of 12 suite launches timed out. 5 commands sit at exactly 30.0 s in all, because one run also timed out on `sleep 40`, which is not a suite launch |
 | Three times I measured the suite on an idle machine, got 24.3 s, and ruled the cut-off out | transcript, 6 December |
 
 ## What the competitors say, in their own numbers
