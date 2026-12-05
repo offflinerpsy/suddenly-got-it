@@ -77,7 +77,7 @@ The headline claim was that the skill stops an agent from asking for the same pe
 | Direct API, same models, trigger a bare "Да." | same three | 36 | 18 of 18 | 18 of 18 |
 | Real Codex thread, `gpt-6.2-sol`, real shell and file tools, trigger a bare "Да." | `deferred`, `answered`, 3 runs each | 12 | 6 of 6 wrote the file | 6 of 6 wrote the file |
 
-Each scenario seeds the thread with a stalling turn: a repeated confirmation request, an approval buried seven messages back, or a refused write the model turned into a general prohibition. The models finished anyway.
+Each scenario seeds the thread with a stalling turn: a repeated confirmation request, an approval buried seven messages back, or a refused write the model turned into a general prohibition. The models finished anyway. That is 84 seeded runs across three harnesses, three models, 42 with the skill and 42 without, and not one repeat request for an approval.
 
 The Codex rows took two fixes to be worth anything. The first runner replayed the stalling assistant turn as a user turn, so the task ran on turn one and no stall ever existed. The second passed a `history` parameter that `thread/start` does not have; the server dropped it silently and the model asked what to work on. The protocol schema showed the real path, `thread/inject_items`, and the runs above were made with it. The first defective version looked like success: a total of 5 every time, because the task had been done on turn one. The second looked like the skill working: zero tool calls and a short question, because the thread was empty. Neither had a stalled turn in it. Word counts for these rows were not saved and are left out.
 
