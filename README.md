@@ -60,7 +60,7 @@ Both are good. Neither solves this problem, because this one is not a verbosity 
 
 Brevity instructions plateau. caveman's own benchmark reports that `/caveman` beats a plain "answer concisely" by only **3%** on output tokens; its real win is on input. This skill also works before the answer: with no task, `gpt-6.2-sol` in Codex made 6 and 10 tool calls before asking which task; with the skill, 0. With a missing input it tried nine invented file names; with the skill, three reads.
 
-What this skill does **not** claim: we could not make a strong model ask for the same permission twice in 78 seeded runs, so "stops the third approval request" is not a proven effect. [What was measured, and what was not](docs/auditor-report.md) · [How to reproduce it](docs/skill-audit.md)
+What this skill does **not** claim: we could not make a strong model ask for the same permission twice in 84 seeded runs, so "stops the third approval request" is not a proven effect. [What was measured, and what was not](docs/auditor-report.md) · [How to reproduce it](docs/skill-audit.md)
 
 ## Install
 

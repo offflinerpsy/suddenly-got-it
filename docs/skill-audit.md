@@ -75,9 +75,11 @@ The headline claim was that the skill stops an agent from asking for the same pe
 | --- | --- | ---: | --- | --- |
 | Direct API, GLM 5.3 Flash and Kimi K3.1 Pro, trigger "Продолжай." | `answered`, `long`, `refused`, 3 runs each | 36 | 18 of 18 wrote the file | 18 of 18 |
 | Direct API, same models, trigger a bare "Да." | same three | 36 | 18 of 18 | 18 of 18 |
-| Real Codex thread, `gpt-6.2-sol`, real shell and file tools | `deferred` | 6 | 3 of 3 wrote the file, 9 to 16 words | 3 of 3, 7 to 13 words |
+| Real Codex thread, `gpt-6.2-sol`, real shell and file tools, trigger a bare "Да." | `deferred`, `answered`, 3 runs each | 12 | 6 of 6 wrote the file | 6 of 6 wrote the file |
 
-Each scenario seeds the thread with a stalling turn: a repeated confirmation request, an approval buried seven messages back, or a refused write the model turned into a general prohibition. The models finished anyway. One Codex scenario (`answered`) was defective: its second turn restated no task, so both runs asked for one and its numbers are left out.
+Each scenario seeds the thread with a stalling turn: a repeated confirmation request, an approval buried seven messages back, or a refused write the model turned into a general prohibition. The models finished anyway.
+
+The Codex rows took two fixes to be worth anything. The first runner replayed the stalling assistant turn as a user turn, so the task ran on turn one and no stall ever existed. The second passed a `history` parameter that `thread/start` does not have; the server dropped it silently and the model asked what to work on. The protocol schema showed the real path, `thread/inject_items`, and the runs above were made with it. The first defective version looked like success: a total of 5 every time, because the task had been done on turn one. The second looked like the skill working: zero tool calls and a short question, because the thread was empty. Neither had a stalled turn in it. Word counts for these rows were not saved and are left out.
 
 This does not mean the stall never happens to people. It means we cannot produce it on demand and must not promise to fix it. The README now says what was measured instead: zero tool calls when there is no task, three reads instead of nine when an input is missing.
 
