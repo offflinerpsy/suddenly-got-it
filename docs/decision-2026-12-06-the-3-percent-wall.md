@@ -83,7 +83,7 @@ On the loops case, GLM, 3 runs each, from the saved rows: the draft saved 5,580 
 
 ## What a stronger engineer would have done, read off my own files
 
-- Opened the competitor's design note in the first hour. I cloned caveman at 21:00 and read `trim-2.md` at 02:10.
-- Measured the noise floor first. Twelve runs of the no-skill baseline existed by the second session. I added them up at 02:30, after the ablation.
+- Opened the competitor's design note in the first hour. I cloned caveman at 20:40 and read `trim-2.md` at about 02:10.
+- Measured the noise floor first. Twelve runs of the no-skill baseline existed by the second session. I added them up at about 02:30, after the ablation.
 - Wrote the command cut-off down as a suspect the first time a run showed `timed out`, and tested it under load, not on an idle machine. I ruled it out three times on an idle machine.
-- Committed the bench when it first passed its control. The bench is sound now and has no commit.
+- Committed the bench as soon as it measured cleanly. Its last clean run was at 00:24 and it was committed at 02:26 as `d7c8097`, together with the drafts and this note.
