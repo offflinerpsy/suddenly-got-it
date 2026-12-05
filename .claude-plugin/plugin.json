@@ -1,6 +1,6 @@
 {
   "name": "suddenly-got-it",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Resumes a stalled coding-agent task: reuses approvals already given, answers obvious questions from the thread, acts instead of planning again. Two editions: original and work-safe.",
   "author": {
     "name": "offflinerpsy"

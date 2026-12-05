@@ -66,3 +66,29 @@ node scripts/audit-models.mjs
 ```
 
 Русская версия: [skill-audit.ru.md](skill-audit.ru.md).
+
+## 1.3 audit: trying to reproduce the stall
+
+The headline claim was that the skill stops an agent from asking for the same permission a third time. We tried to make that happen and could not.
+
+| Harness | Scenario | Runs | With the skill | Without the skill |
+| --- | --- | ---: | --- | --- |
+| Direct API, GLM 5.3 Flash and Kimi K3.1 Pro, trigger "Продолжай." | `answered`, `long`, `refused`, 3 runs each | 36 | 18 of 18 wrote the file | 18 of 18 |
+| Direct API, same models, trigger a bare "Да." | same three | 36 | 18 of 18 | 18 of 18 |
+| Real Codex thread, `gpt-6.2-sol`, real shell and file tools | `deferred` | 6 | 3 of 3 wrote the file, 9 to 16 words | 3 of 3, 7 to 13 words |
+
+Each scenario seeds the thread with a stalling turn: a repeated confirmation request, an approval buried seven messages back, or a refused write the model turned into a general prohibition. The models finished anyway. One Codex scenario (`answered`) was defective: its second turn restated no task, so both runs asked for one and its numbers are left out.
+
+This does not mean the stall never happens to people. It means we cannot produce it on demand and must not promise to fix it. The README now says what was measured instead: zero tool calls when there is no task, three reads instead of nine when an input is missing.
+
+The rewrite that followed cut the core by 20%. The first cut dropped the "exhaustive listing" sentence and the model made nine blind reads of invented file names after a folder listing had already shown the file was absent. The sentence "list the folder once and check the plausible candidates, then stop guessing names" brought it back to three reads in 3 of 3 runs. The audit caught the same kind of regression twice in one day, both times in text written to be shorter.
+
+New runners:
+
+```sh
+node scripts/audit-stall.mjs      # direct API, seeded stall scenarios
+node scripts/audit-thread.mjs deferred   # real Codex thread, seeded stall
+AUDIT_BASELINE=1 node scripts/audit-thread.mjs deferred
+```
+
+The auditor's full reasoning is in [auditor-report.md](auditor-report.md) (Russian).

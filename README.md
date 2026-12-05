@@ -6,7 +6,7 @@
 
 You ask for the work. It writes a plan. You ask it to follow the plan. It offers to begin. Three laps later you own a dissertation on getting started and precisely zero files. Or it asks a question that was answered two messages ago, and you pay for the lap in tokens.
 
-`/vnezapno_ponyal_vse` — "suddenly got it" — puts the task back in motion. The agent re-reads the answers and approvals already sitting in the conversation, takes the next available step, verifies it, and names a concrete blocker if it hits one. Swearing is the doorbell. The agent still turns the handle.
+`/vnezapno_ponyal_vse` — "suddenly got it" — stops the wasted work around a task. The agent takes answers from the thread instead of asking again, acts instead of narrating, lists a folder once instead of guessing file names, and returns one to three lines. With no task it asks in one line and touches nothing. Swearing is the doorbell. The agent still turns the handle.
 
 <img src="docs/screenshots/kick.gif" alt="The demo: a stalled agent asks for permission, gets one line, and delivers a verified total of five tickets" width="800">
 
@@ -26,13 +26,13 @@ Each deck carries 15 cards in **English, Russian, Spanish, Portuguese, German, F
 
 ## Why it works
 
-Stalling is not a verbosity problem, so "be concise" does not fix it. The skill moves five decisions:
+The skill moves five decisions:
 
 1. **The thread already answered most of it.** Before asking, picking a file name or a format, look for the user's word on it earlier in the conversation. Use that exact value, even when a default suggests another. Ask only when the thread has no answer and the choice is yours to make.
-2. **Take the first useful action.** Reuse the permission already given for that target and operation. Use the tool when the next step is clear.
-3. **Change the approach when evidence warrants it.** A missing file, a failing command, a version doubt: read the diagnostic and try a materially different route, once.
-4. **Keep the original scope.** A correction can reuse an approval. It cannot grant new access or make an irreversible choice you never made.
-5. **Make the result easy to scan.** One to three lines for routine work, outcome and evidence first. Depth only when you ask for it.
+2. **No task, nothing to do.** Ask for the task in one line and wait. Do not search the workspace for something to resume.
+3. **List once, then stop guessing.** A missing file: list the folder, check the plausible candidates, name what is missing. A failed command: read the diagnostic and take a different route.
+4. **Keep the original scope.** Reuse an approval only for the same action. No new access, no new external effect, no irreversible choice you never made.
+5. **One to three lines by default.** Outcome and evidence first. Depth only when you ask for it.
 
 ## The kick in action
 
@@ -53,15 +53,14 @@ Both are good. Neither solves this problem, because this one is not a verbosity 
 | | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | [caveman](https://github.com/JuliusBrussee/caveman) | Suddenly Got It |
 | --- | --- | --- | --- |
 | Target | shape of the answer | token bill | the agent's decision to act |
-| Fixes | preamble, recaps, unnumbered steps | long output, fat inputs | repeated approval requests, plan loops, re-asking settled questions |
-| Reuses approvals already given | no | no | yes, explicitly |
-| Answers from the thread before asking | no | no | yes |
-| Ends a loop with a named blocker | no | no | yes |
+| Fixes | preamble, recaps, unnumbered steps | long output, fat inputs | searching when there is nothing to do, guessed file names, long recaps |
+| Stops workspace search when there is no task | no | no | yes |
+| Stops guessing file names after one listing | no | no | yes |
 | Scope guard | — | — | will not spend an approval you never gave |
 
-Brevity instructions plateau. caveman's own benchmark reports that `/caveman` beats a plain "answer concisely" by only **3%** on output tokens; its real win is on input. So "be shorter" is not the lever here. An agent that has already been told to be concise and still asks permission for the third time is not being verbose — it is stuck on a decision. This skill moves the decision.
+Brevity instructions plateau. caveman's own benchmark reports that `/caveman` beats a plain "answer concisely" by only **3%** on output tokens; its real win is on input. This skill also works before the answer: with no task, `gpt-6.2-sol` in Codex made 6 and 10 tool calls before asking which task; with the skill, 0. With a missing input it tried nine invented file names; with the skill, three reads.
 
-[Audit on live agents: what was measured, how to reproduce it](docs/skill-audit.md)
+What this skill does **not** claim: we could not make a strong model ask for the same permission twice in 78 seeded runs, so "stops the third approval request" is not a proven effect. [What was measured, and what was not](docs/auditor-report.md) · [How to reproduce it](docs/skill-audit.md)
 
 ## Install
 
@@ -125,4 +124,4 @@ python report.py tickets-am.csv tickets-pm.csv -o report.json
 
 MIT. The phrase is Russian, the problem is universal.
 
-If this saved you a lap, a star tells the next person it works.
+If this saved you a lap, a star tells the next person it works. If your agent stalled in a way we could not reproduce, [that report is worth more than a star](https://github.com/offflinerpsy/suddenly-got-it/issues/new?template=kick.yml).
