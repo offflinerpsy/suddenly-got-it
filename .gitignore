@@ -8,3 +8,4 @@ test-results/
 prototype/node_modules/
 prototype/dist/
 prototype/dist-site/
+.commit-msg.txt
