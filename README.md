@@ -62,6 +62,15 @@ Brevity instructions plateau. caveman's own benchmark reports that `/caveman` be
 
 What this skill does **not** claim: we could not make a strong model ask for the same permission twice in 84 seeded runs, so "stops the third approval request" is not a proven effect. [What was measured, and what was not](docs/auditor-report.md) · [How to reproduce it](docs/skill-audit.md)
 
+
+### What it costs, and why the core is small
+
+A skill's text is sent again on every round of the session, so its size is rent, not a one-off. The core here is about 208 tokens. The scope rule sits in `references/scope.md` and loads only when an approval is in play, which keeps the body inside its own budget.
+
+On the case this skill exists for, an invocation with no task, the difference is the whole session: without the skill the agent spent between 7,400 and 33,700 input tokens searching the workspace across sessions before asking what to do; with it, 615. Across three cases (no task, missing file, a slow test suite) the total was 25,885 tokens against 37,835 without the skill, three runs each on GLM 5.3 Flash through a local gateway.
+
+Reproduce it: `node scripts/skill-rent.mjs <bench.jsonl> <SKILL.md>` prints the rent, the output saved and the text size that would break even. `node scripts/bench.mjs --case notask` replays the case.
+
 ## Install
 
 Any agent, one line. The CLI asks which edition and which agents:

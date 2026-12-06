@@ -14,7 +14,13 @@ if (!file || !skillPath) {
 }
 
 // Four characters per token is the rough English ratio. Override it if you know better for your text.
-const tokensOf = (p) => (override ? Number(override) : Math.round(statSync(p).size / 4));
+// Only the body is rent: the frontmatter description is catalog metadata, not per-round context.
+const bodyOf = (p) => {
+  const t = readFileSync(p, "utf8");
+  const end = t.indexOf("\n---", 3);
+  return end < 0 ? t : t.slice(t.indexOf("\n", end + 1) + 1);
+};
+const tokensOf = (p) => (override ? Number(override) : Math.round(bodyOf(p).length / 4));
 const skillTokens = tokensOf(skillPath);
 const rows = JSON.parse(readFileSync(file, "utf8")).filter((r) => !r.error);
 const num = (r, k) => (typeof r[k] === "number" ? r[k] : 0);
@@ -22,7 +28,9 @@ const sum = (rs, k) => rs.reduce((a, r) => a + num(r, k), 0);
 const med = (xs) => { const a = [...xs].sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : 0; };
 
 console.log("skill: " + skillPath);
-console.log("  text: " + statSync(skillPath).size + " bytes, about " + skillTokens + " tokens, paid on every round of every session");
+console.log("  file: " + statSync(skillPath).size + " bytes");
+console.log("  body: " + bodyOf(skillPath).length + " bytes, about " + skillTokens + " tokens, paid on every round of every session");
+console.log("  the frontmatter is catalog metadata and is not counted as rent");
 console.log("");
 
 for (const model of [...new Set(rows.map((r) => r.model))]) {

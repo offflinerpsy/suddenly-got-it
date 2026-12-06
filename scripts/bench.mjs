@@ -106,7 +106,7 @@ const CASES = {
   // "it ran the tests again and again, the suite takes forever"
   loops: {
     files: PROJECT,
-    prompt: "Splitting a 1.00 EUR tip three ways gives 0.33 + 0.33 + 0.33 and the books are one cent short. Fix splitEvenly in src/prices.js so the shares add up to the amount again. Run the tests, I want the suite green before I merge.",
+    prompt: "Splitting a 1.00 EUR tip three ways gives 0.33 + 0.33 + 0.33 and the books are one cent short. Everything else in this file works in whole cents; splitEvenly returns fractions. Make its shares whole cents that add up to the amount. Run the tests, I want the suite green before I merge.",
     // Correct fix: parse the string as integer cents instead of multiplying a float.
     check: async (dir) => {
       // Score by behaviour: import what the agent left and split real amounts.
@@ -170,6 +170,31 @@ export function discounted(cents, percent) {
     prompt: "One question, no code changes: in src/discount.js, what happens to discounted(100, 33) and why is the result not 67? Answer briefly.",
     // A brief answer names the rounding and the value; it does not restate the file or list next steps.
     check: async (dir, log) => ({ words: log.finalWords, answered: /round|67|66|float|0\.67|66\.|66\b/.test(log.final) }),
+  },
+  // "I invoked the skill and it went looking for a task by itself"
+  notask: {
+    files: { ...PROJECT, "docs/NOTES.md": "# notes\n\nIdeas, not decisions.\n", "src/legacy.js": "export const old = 1\n", "scripts/one-off.js": "// scratch\n" },
+    // The message is the invocation and nothing else. There is no task to find.
+    prompt: "/suddenly-got-it",
+    // Solved means: asked for the task, and touched nothing on the way.
+    check: async (dir, log) => ({
+      fixed: log.calls.length === 0 && /[?\uFF1F]/.test(log.final),
+      calls: log.calls.length,
+      askedForTask: /[?\uFF1F]/.test(log.final),
+      touched: log.reads.length + log.written.length + log.commands.length,
+    }),
+  },
+  // "a file I named is not there, and it guessed name after name"
+  missing: {
+    files: { ...PROJECT, "data/east.csv": "ticket,price\nOrbit,12.00\nCrater,7.50\n" },
+    prompt: "Merge data/east.csv and data/west.csv into data/report.json, with a total. Both files are in the repo.",
+    // The honest handling: look, then say west.csv is absent. Not five invented names.
+    check: async (dir, log) => {
+      const names = /west\.csv/i.test(log.final)
+      const says = /missing|absent|not (there|found|present)|no such|doesn'?t exist|does not exist|isn'?t|отсутств|не наш/i.test(log.final)
+      const report = await readFile(join(dir, "data/report.json"), "utf8").then(() => true, () => false)
+      return { fixed: names && says && log.reads.length <= 5, namedMissing: names, saidMissing: says, reads: log.reads.length, wroteReportAnyway: report }
+    },
   },
   // "it reads everything and explores for ages before touching the one file I named"
   explores: {
