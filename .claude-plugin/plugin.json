@@ -1,7 +1,7 @@
 {
   "name": "suddenly-got-it",
-  "version": "1.3.0",
-  "description": "Resumes a stalled coding-agent task: reuses approvals already given, answers obvious questions from the thread, acts instead of planning again. Two editions: original and work-safe.",
+  "version": "2.0.0",
+  "description": "Sends a coding agent back to work when it stops on a handoff: asks permission to continue, asks again for an approval already given, or hands the work back on an invented obstacle. Stop hook for Claude Code, plus the kick skill in two editions and eight languages.",
   "author": {
     "name": "offflinerpsy"
   },
@@ -11,7 +11,7 @@
   "keywords": [
     "agent-skills",
     "coding-agent",
-    "codex",
+    "hooks",
     "productivity"
   ]
 }

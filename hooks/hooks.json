@@ -1,0 +1,19 @@
+{
+  "description": "Suddenly Got It: remember the user's prompt, and send the agent back to work when it stops on a handoff.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/guard/hooks/prompt-recorder.mjs\"", "timeout": 5 }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/guard/hooks/stop-guard.mjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
