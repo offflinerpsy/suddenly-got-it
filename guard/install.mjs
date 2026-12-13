@@ -11,7 +11,8 @@
 //   codex      copies the guard to ~/.suddenly-got-it/guard and adds two hooks to hooks.json
 //              (~/.codex, or .codex/ in the project). Codex then asks you to trust them once: /hooks
 //   claude     the same two hooks in settings.json. The plugin is the easier route and does this for you:
-//              /plugin install suddenly-got-it --marketplace offflinerpsy/suddenly-got-it
+//              /plugin marketplace add offflinerpsy/suddenly-got-it
+//              /plugin install suddenly-got-it@suddenly-got-it
 //   pi         pi install git:github.com/offflinerpsy/suddenly-got-it (the extension and both skills)
 //   agents-md  adds the standing rule to AGENTS.md between two markers
 //
@@ -163,5 +164,5 @@ if (OUT && (done.includes("codex") || done.includes("claude")) && !stillWired() 
 }
 console.log(`\nSuddenly Got It ${VERSION} · ${OUT ? "removed from" : DRY ? "checked for" : "installed for"}: ${done.join(", ") || "nothing"}`)
 if (!OUT && done.includes("codex")) console.log("Codex asks once before it runs a new hook: open /hooks in Codex and trust the two Suddenly Got It hooks.")
-if (!OUT && done.includes("claude") && !PROJECT) console.log("For Claude Code the plugin is simpler and updates itself: /plugin install suddenly-got-it --marketplace offflinerpsy/suddenly-got-it")
+if (!OUT && done.includes("claude") && !PROJECT) console.log("For Claude Code the plugin is simpler and updates itself: /plugin marketplace add offflinerpsy/suddenly-got-it, then /plugin install suddenly-got-it@suddenly-got-it")
 if (!OUT && (done.includes("codex") || done.includes("claude") || done.includes("pi"))) console.log("Settings are environment variables: SGI_MAX_KICKS (default 4), SGI_EDITION=safe|original, SGI_LOG, SGI_OFF=1. Decisions are logged to ~/.suddenly-got-it/guard.log.")
