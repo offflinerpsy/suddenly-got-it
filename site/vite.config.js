@@ -13,7 +13,7 @@ const licenseNotices = {
   name: 'license-notices',
   apply: 'build',
   async transformIndexHtml(html) {
-    const project = await readFile(new URL('./LICENSE', import.meta.url), 'utf8')
+    const project = await readFile(new URL('../LICENSE', import.meta.url), 'utf8')
     const notices = await Promise.all(dependencies.map(async name => {
       const license = await readFile(new URL(`./node_modules/${name}/LICENSE`, import.meta.url), 'utf8')
       return `${name}\n${license.trim()}`

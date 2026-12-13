@@ -1,0 +1,27 @@
+{
+  "name": "suddenly-got-it-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Landing page and the 8-bit kick demo for Suddenly Got It.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "build:offline": "node build-offline.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test",
+    "screenshots": "node capture.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/unbounded": "5.3.0",
+    "@fontsource-variable/golos-text": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "vite-plugin-singlefile": "2.3.4",
+    "vite": "8.4.1"
+  }
+}
