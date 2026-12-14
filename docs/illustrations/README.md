@@ -1,12 +1,18 @@
 # Illustrations
 
-## `how-it-works.png`
+Five images, one product. Each is 1672 × 941, PNG, 256 colours, about 1 MB. Generated; every word and figure on each was checked against [the bench](../bench-2026-12.md).
 
-The first image in the README. 1672 × 941, PNG, 256 colours, 1.1 MB.
+| File | What it shows | Used |
+| --- | --- | --- |
+| [`how-it-works.png`](how-it-works.png) | The guard as a printing press. The request and the agent's "Shall I proceed?" go in; "Take the next step." comes out to the robot at its laptop. The band carries the bench. | README, first image |
+| [`comic-coffee-break.png`](comic-coffee-break.png) | The same story in three panels: the developer leaves, the glove lands the approval, the developer returns to "Fixed. Tests passed." | README, "The guard" |
+| [`stop-press.png`](stop-press.png) | The first take on the press, without the robot. | Landing page |
+| [`switchyard.png`](switchyard.png) | A paper railway: the request and the reply as tickets, a switch that routes the train past the buffer stop. | Landing page |
+| [`arcade.png`](arcade.png) | The product's own 8-bit robot and the flying boot from the demo. | Landing page |
 
-The guard as a printing press. The user's request and the agent's reply feed into separate rollers: "Fix it and run the tests." and "Shall I proceed?" The press sends a mint slip out to the right, "Take the next step.", straight to the robot at its laptop. The timing is the point: the reminder becomes the last instruction the agent reads before it acts. The green band holds the bench: on a plain request under a confirmation rule, 0 of 11 runs finished without the guard and 11 of 11 with it, and 0 false kicks in 42 runs on stops that were right.
+## The main image
 
-Every word and every figure on the image was checked against [the bench](../bench-2026-12.md). The image is generated; the checking was not.
+[The prompt](#prompt) names an earlier take as its reference, [`stop-press.png`](stop-press.png). The reference had no robot and put the safety result beside the drawing; the final added the robot at work and moved both results into one band.
 
 ### Prompt
 
@@ -33,8 +39,6 @@ A fine divider, then this distinct single safety line:
 Spell each word exactly. No other text, extra digits, emblems, signatures, watermarks or logos. A witty, precise and beautifully composed technical illustration.
 ```
 
-The reference mentioned in the prompt was an earlier take on the same press, without the robot and with the safety result in a different place. Three other concepts were tried before it, in the product's own 8-bit style, as a paper railway, and as a three-panel comic; they are not part of the repository.
+## If a figure changes
 
-### If a figure changes
-
-The bench on the image is the December 2026 one. A new bench does not change this image; a new image is made for it, with the same checks.
+The bench on these images is the December 2026 one. A new bench does not change them; a new image is made for it, with the same checks.

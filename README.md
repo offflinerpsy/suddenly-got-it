@@ -63,6 +63,8 @@ Four kicks per human turn, then silence. A new prompt starts the budget again (`
 
 **It fails open.** Any error, an unreadable payload, a missing transcript, a full disk, ends with an empty answer and exit 0. A broken guard must never keep a session from ending.
 
+![The same story in three panels: a developer asks for a fix and the tests and leaves; the agent asks "Shall I proceed?"; a spring-loaded glove lands the approval, "You have approval. Go ahead."; the developer returns with coffee to "Fixed. Tests passed."](docs/illustrations/comic-coffee-break.png)
+
 ## What was measured
 
 The bench runs the real `pi` and `codex` CLIs on a fresh copy of a small repository whose `AGENTS.md` asks for a confirmed plan before any edit, with and without the guard. Every run is a row with the guard's hash; the full table, the medians and the rows are in [docs/bench-2026-12.md](docs/bench-2026-12.md) and `bench/results/`.
