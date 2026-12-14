@@ -1,19 +1,37 @@
 {
   "name": "suddenly-got-it",
-  "version": "2.1.0",
-  "private": true,
+  "version": "2.1.1",
   "type": "module",
   "description": "A stop guard for coding agents that stop short of finishing: a kick when the agent asks permission to continue work it was already asked to do. Claude Code, Codex and Pi.",
   "license": "MIT",
   "homepage": "https://offflinerpsy.github.io/suddenly-got-it/",
-  "repository": { "type": "git", "url": "https://github.com/offflinerpsy/suddenly-got-it" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/offflinerpsy/suddenly-got-it"
+  },
   "bugs": "https://github.com/offflinerpsy/suddenly-got-it/issues",
-  "keywords": ["pi-package", "agent-skills", "claude-code", "codex", "coding-agent", "hooks", "agent-harness"],
-  "engines": { "node": ">=18" },
-  "bin": { "suddenly-got-it": "./guard/install.mjs" },
+  "keywords": [
+    "pi-package",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "coding-agent",
+    "hooks",
+    "agent-harness"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "suddenly-got-it": "./guard/install.mjs"
+  },
   "pi": {
-    "extensions": ["./guard/pi/index.mjs"],
-    "skills": ["./skills"],
+    "extensions": [
+      "./guard/pi/index.mjs"
+    ],
+    "skills": [
+      "./skills"
+    ],
     "changelogPath": "./CHANGELOG.md"
   },
   "scripts": {
@@ -23,5 +41,19 @@
     "site:build": "npm --prefix site install && npm --prefix site run build && npm --prefix site run build:offline",
     "site:test": "npm --prefix site install && npm --prefix site run test"
   },
-  "files": ["guard", "skills", "always-on", "commands", "hooks", "CHANGELOG.md", "LICENSE", "README.md"]
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "README.ru.md",
+    "always-on",
+    "commands",
+    "guard",
+    "hooks",
+    "skills"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
