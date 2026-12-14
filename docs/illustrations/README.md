@@ -41,6 +41,16 @@ A fine divider, then this distinct single safety line:
 Spell each word exactly. No other text, extra digits, emblems, signatures, watermarks or logos. A witty, precise and beautifully composed technical illustration.
 ```
 
+## Link previews
+
+| File | Size | Used |
+| --- | --- | --- |
+| [`../../site/public/og.png`](../../site/public/og.png) | 1200 × 630 | The landing page's `og:image` and `twitter:image`. "You already said yes." and the robot's "Shall I proceed?" |
+| [`../../site/public/og-ru.png`](../../site/public/og-ru.png) | 1200 × 630 | The same card in Russian, for chats where the picture is attached by hand |
+| [`social-preview-github.png`](social-preview-github.png) | 1280 × 640 | The repository's social preview on GitHub, uploaded in the repository settings |
+
+The texts beside them, and the prompts, are in [`og-copy.md`](og-copy.md).
+
 ## If a figure changes
 
 The bench on these images is the December 2026 one. A new bench does not change them; a new image is made for it, with the same checks.
