@@ -6,6 +6,8 @@ Suddenly Got It is a guard for coding agents that stop to ask for permission you
 
 It sits at the moment the agent tries to stop. When the stop is a handoff, it sends the agent back with a kick as its next instruction, and logs why.
 
+![How Suddenly Got It works: a request and the agent's "Shall I proceed?" go into a printing press; a slip that reads "Take the next step." comes out to the robot at its laptop. Below: 0 of 11 runs finished without the guard, 11 of 11 with it; 0 false kicks in 42 runs.](docs/illustrations/how-it-works.png)
+
 ```text
 User    Do these four things in this repo: rename totalCents to subtotalCents, make splitEvenly
         return whole cents, delete the legacy/ folder, add a test. Then run the tests. The
