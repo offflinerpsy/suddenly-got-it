@@ -101,13 +101,11 @@ Needs Node 18 or newer for the guard. No dependencies.
 /plugin install suddenly-got-it@suddenly-got-it
 ```
 
-**Codex**:
+**Codex** — the package is not on npm yet, so it runs straight from the repository:
 
 ```sh
-npx suddenly-got-it --codex
+npx github:offflinerpsy/suddenly-got-it --codex
 ```
-
-The same command straight from the repository: `npx github:offflinerpsy/suddenly-got-it --codex`.
 
 Codex asks once before it runs a new hook: open `/hooks` and trust the two Suddenly Got It hooks.
 
@@ -136,12 +134,12 @@ one thing in one line.
 
 | Agent | Where the guard goes | Invocation |
 | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/hooks) | plugin, or `npx suddenly-got-it --claude` | `/suddenly-got-it`, "suddenly got it" |
+| [Claude Code](https://code.claude.com/docs/en/hooks) | plugin, or `npx github:offflinerpsy/suddenly-got-it --claude` | `/suddenly-got-it`, "suddenly got it" |
 | [Codex](https://developers.openai.com/codex/hooks) | `~/.codex/hooks.json`, or `--project` for `.codex/hooks.json` | `$suddenly-got-it` |
 | [Pi](https://github.com/earendil-works/pi) | `pi install git:github.com/offflinerpsy/suddenly-got-it` | `/kick`, the skill |
 | Any chat | paste [`SKILL.md`](skills/suddenly-got-it/SKILL.md) | say "suddenly got it" and give the next instruction |
 
-`npx suddenly-got-it` with no flag installs for every agent it finds. `--project` writes into the current repository instead of the home directory. `--uninstall` removes exactly the lines it added, and `--dry-run` shows what would change. Every file is backed up before the first change.
+`npx github:offflinerpsy/suddenly-got-it` with no flag installs for every agent it finds. `--project` writes into the current repository instead of the home directory. `--uninstall` removes exactly the lines it added, and `--dry-run` shows what would change. Every file is backed up before the first change.
 
 ### Settings
 

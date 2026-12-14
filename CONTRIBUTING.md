@@ -33,7 +33,7 @@ Node 18 or newer. No dependencies at the root. The landing page in `site/` has i
 
 ## Publishing
 
-The package is `suddenly-got-it` on npm. A release has three steps, in this order: the tag, then `npm publish` from that tag, then the GitHub Release with the archives. The version in `package.json` must equal the tag. `npm publish --dry-run` first; the tarball must contain `guard/`, `skills/`, `always-on/`, `commands/`, `hooks/` and the two READMEs, and nothing else. The guard's own `VERSION` in `guard/core.mjs` changes only when its rules change; the installer reports the package version.
+The package is not on npm. It installs from the repository, `npx github:offflinerpsy/suddenly-got-it`, and the owner chose on 14 December 2026 to leave it there for now. If it is published one day, a release has three steps, in this order: the tag, then `npm publish` from that tag, then the GitHub Release with the archives. The version in `package.json` must equal the tag. `npm publish --dry-run` first; the tarball must contain `guard/`, `skills/`, `always-on/`, `commands/`, `hooks/` and the two READMEs, and nothing else. The guard's own `VERSION` in `guard/core.mjs` changes only when its rules change; the installer reports the package version.
 
 ## License
 

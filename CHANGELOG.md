@@ -6,7 +6,7 @@ Versions follow [semver](https://semver.org/). Dates are the day a version was t
 
 ### Changed
 
-- **On npm.** `private` removed, `publishConfig` added, the two hook scripts and the installer are executable in the repository, and the Russian README ships in the tarball. The installer reports the version of the package it came with.
+- **Ready for npm, not published.** `private` removed, `publishConfig` added, the two hook scripts and the installer are executable in the repository, and the Russian README ships in the tarball. The installer reports the version of the package it came with.
 - No change to the guard or the skill.
 
 ## [2.1.0] — 2026-12-14
@@ -29,7 +29,7 @@ The project was a skill. It is now a skill and a stop guard.
 - **A budget of four kicks per human turn**, a new prompt starting it again, and `BLOCKED:` as the agreed way to stop for real after a kick.
 - **Detection in English and Russian, read together**, because replies mix languages. The kick is written in the language of the reply.
 - **An audit log** of every decision, `~/.suddenly-got-it/guard.log`.
-- **An installer**: `npx suddenly-got-it` for Codex, Claude Code, Pi and `AGENTS.md`.
+- **An installer**: `npx github:offflinerpsy/suddenly-got-it` for Codex, Claude Code, Pi and `AGENTS.md`.
 - **The standing rule** in `always-on/`: four sentences for `AGENTS.md` or `CLAUDE.md`.
 - **A live bench** (`bench/`) that runs the real `pi` and `codex` CLIs on a fixture repository with and without the guard, and a fixture suite for `npm test` that needs no network.
 - **Claude Code plugin hooks** (`hooks/hooks.json`), so the plugin installs the guard by itself.
