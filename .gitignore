@@ -1,8 +1,13 @@
+# dependencies and build output of the landing page (site/)
 node_modules/
 dist/
 playwright-report/
 test-results/
 .handoff.md
+
+# bench bookkeeping: agent work dirs, the private Codex home, scratch
+bench/.work/
+bench/codex-home/
 
 # prototype
 prototype/node_modules/

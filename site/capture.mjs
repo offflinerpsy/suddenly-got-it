@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test'
 import { preview } from 'vite'
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 4174, strictPort: true } })
-const evidence = new URL('../docs/screenshots/', import.meta.url)
+const evidence = new URL('../../docs/screenshots/', import.meta.url)
 let browser
 
 try {

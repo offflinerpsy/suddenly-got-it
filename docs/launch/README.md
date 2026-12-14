@@ -1,16 +1,28 @@
 # Launch drafts
 
-Written in English. None of these has been posted: this machine has GitHub access only and no account for Hacker News, Reddit or X. Post them from your own accounts.
+None of these has been posted. Post them from your own accounts.
+
+## 2.0 · written by the author pass
+
+GPT-6.3 Astra wrote these on 14 December 2026 (a GPT-6.3 Astra author thread; packet in the task record) from the facts in `docs/decision-2026-12-14-the-guard.md`. Each file has an English and a Russian text. The files with `-alt` are the second option.
 
 | File | Where | Note |
 | --- | --- | --- |
-| `show-hn.md` | news.ycombinator.com, "Show HN" | Title first line, body after. Submit once. |
-| `reddit-claudeai.md` | r/ClaudeAI | Check the subreddit's self-promotion rule before posting. |
-| `x-thread.md` | X | Four posts, split on the numbered lines. |
+| `show-hn-2.0.md` | news.ycombinator.com, "Show HN" | Title first line, body after. Submit once. |
+| `reddit-claudeai-2.0.md` | r/ClaudeAI | Check the subreddit's self-promotion rule before posting. |
+| `x-thread-2.0.md` | X | Four posts, split on the numbered lines. |
 
-Pull requests already sent from this machine, both open:
+Before posting, check every number in the text against `docs/bench-2026-12.md`. The drafts say "some runs finished with the hook on, none with it off"; that must still be true on the day.
 
-- composio-community/awesome-codex-skills#485
-- GetBindu/awesome-claude-code-and-skills#451
+The landing page hero is the author's variant A (`site/src/story.js`, eyebrow and lede). The README hero is the author's variant A.
 
-Two lists have a star threshold the project does not meet yet, so nothing was sent there: helloianneo/awesome-claude-code-skills (more than 10 stars) and zhuyansen/awesome-codex-skills (50 stars or 5 approvals).
+## 1.3 · older drafts, kept for history
+
+`show-hn.md`, `reddit-claudeai.md`, `x-thread.md` describe the skill only and predate the guard.
+
+Pull requests sent on 5 December 2026:
+
+- composio-community/awesome-codex-skills#485 (open)
+- GetBindu/awesome-claude-code-and-skills#451 (closed, not merged)
+
+Two lists have a star threshold the project does not meet yet: helloianneo/awesome-claude-code-skills (more than 10 stars) and zhuyansen/awesome-codex-skills (50 stars or 5 approvals).
