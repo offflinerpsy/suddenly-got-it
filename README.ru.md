@@ -101,13 +101,11 @@
 /plugin install suddenly-got-it@suddenly-got-it
 ```
 
-**Codex**:
+**Codex** — пакета в npm пока нет, команда запускается прямо из репозитория:
 
 ```sh
-npx suddenly-got-it --codex
+npx github:offflinerpsy/suddenly-got-it --codex
 ```
-
-Та же команда напрямую из репозитория: `npx github:offflinerpsy/suddenly-got-it --codex`.
 
 Codex один раз спросит, прежде чем запустить новый хук: откройте `/hooks` и доверьте два хука Suddenly Got It.
 
@@ -136,12 +134,12 @@ npx skills add offflinerpsy/suddenly-got-it
 
 | Агент | Куда ставится сторож | Вызов |
 | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/hooks) | плагин или `npx suddenly-got-it --claude` | `/suddenly-got-it`, «suddenly got it» |
+| [Claude Code](https://code.claude.com/docs/en/hooks) | плагин или `npx github:offflinerpsy/suddenly-got-it --claude` | `/suddenly-got-it`, «suddenly got it» |
 | [Codex](https://developers.openai.com/codex/hooks) | `~/.codex/hooks.json`, с `--project` — в `.codex/hooks.json` | `$suddenly-got-it` |
 | [Pi](https://github.com/earendil-works/pi) | `pi install git:github.com/offflinerpsy/suddenly-got-it` | `/kick`, скилл |
 | Любой чат | вставить [`SKILL.md`](skills/vnezapno-ponyal-vse/SKILL.md) | сказать «внезапно понял всё» и дать следующую инструкцию |
 
-`npx suddenly-got-it` без флагов ставит для всех агентов, которые найдёт. `--project` пишет в текущий репозиторий вместо домашней папки. `--uninstall` убирает ровно те строки, что добавил установщик, а `--dry-run` показывает, что изменится. Каждый файл получает копию до первого изменения.
+`npx github:offflinerpsy/suddenly-got-it` без флагов ставит для всех агентов, которые найдёт. `--project` пишет в текущий репозиторий вместо домашней папки. `--uninstall` убирает ровно те строки, что добавил установщик, а `--dry-run` показывает, что изменится. Каждый файл получает копию до первого изменения.
 
 ### Настройки
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Suddenly Got It · installer.
 //
-//   npx suddenly-got-it                 install for every agent found on this machine
-//   npx suddenly-got-it --codex         one agent at a time: --codex --claude --pi --agents-md
-//   npx suddenly-got-it --project       write into the project in the current directory, not the home directory
-//   npx suddenly-got-it --uninstall     take everything back out
-//   npx suddenly-got-it --dry-run       print what would change and change nothing
+//   npx github:offflinerpsy/suddenly-got-it                 install for every agent found on this machine
+//   npx github:offflinerpsy/suddenly-got-it --codex         one agent at a time: --codex --claude --pi --agents-md
+//   npx github:offflinerpsy/suddenly-got-it --project       write into the project in the current directory, not the home directory
+//   npx github:offflinerpsy/suddenly-got-it --uninstall     take everything back out
+//   npx github:offflinerpsy/suddenly-got-it --dry-run       print what would change and change nothing
 //
 // What it does, per agent:
 //   codex      copies the guard to ~/.suddenly-got-it/guard and adds two hooks to hooks.json
