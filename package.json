@@ -1,6 +1,6 @@
 {
   "name": "suddenly-got-it",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "A stop guard for coding agents that stop short of finishing: a kick when the agent asks permission to continue work it was already asked to do. Claude Code, Codex and Pi.",

@@ -14,7 +14,7 @@ GPT-6.3 Astra wrote these on 14 December 2026 (a GPT-6.3 Astra author thread; pa
 
 Before posting, check every number in the text against `docs/bench-2026-12.md`. The drafts say "some runs finished with the hook on, none with it off"; that must still be true on the day.
 
-The landing page hero is the author's variant A (`site/src/story.js`, eyebrow and lede). The README hero is the author's variant A.
+The landing page was rebuilt on 14 December 2026 by a second author pass: the first screen reads "You already said yes.", the printing-press illustration sits at full width, and the other four images are a four-page comic. The README hero is the author's variant A.
 
 ## 1.3 · older drafts, kept for history
 
