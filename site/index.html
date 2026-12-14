@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f3efe3">
-    <meta name="description" content="A stop guard for coding agents that ask &quot;Shall I proceed?&quot; after they were told to go. A kick hook for Claude Code, Codex and Pi, and the kick skill in eight languages.">
+    <meta name="description" content="A stop guard for coding agents that ask &quot;Shall I proceed?&quot; after they were told to go.">
     <title>Suddenly Got It — a stop guard for coding agents that ask twice for permission</title>
     <link rel="canonical" href="https://offflinerpsy.github.io/suddenly-got-it/">
     <meta property="og:type" content="website">
@@ -20,31 +20,101 @@
     <meta name="twitter:image" content="https://offflinerpsy.github.io/suddenly-got-it/og.png">
   </head>
   <body>
-    <div class="shell">
+    <div class="shell" id="top">
       <header class="top">
-        <a class="wordmark" href="./" aria-label="Внезапно понял всё"><span class="brand-icon" aria-hidden="true"></span><span>VPNV<span class="wordmark-dot">.</span></span></a>
-        <nav class="nav" aria-label="Язык и код" data-aria="nav">
-          <div class="languages" aria-label="Язык" data-aria="language">
+        <h1 id="title">
+          <a class="wordmark" href="#top">
+            <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40">
+              <path d="M19 5h3v8h-3zM4 17h32v13H4z" fill="currentColor"/>
+              <circle cx="20.5" cy="5" r="3.5" fill="#ff7443" stroke="currentColor" stroke-width="2"/>
+              <rect x="6" y="10" width="29" height="25" rx="7" fill="#ff7443" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="10" y="15" width="21" height="14" rx="4" fill="currentColor"/>
+              <path d="M16 19v6m9-6v6" stroke="#b8f1cf" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <span><span data-text="titleFirst">Внезапно</span> <strong data-text="titleSecond">понял всё<span>.</span></strong></span>
+          </a>
+        </h1>
+        <nav class="nav" data-aria="nav">
+          <a href="#comic" data-text="comic">Комикс</a>
+          <a href="#demo" data-text="demo">Демо</a>
+          <a class="source-link" href="https://github.com/offflinerpsy/suddenly-got-it">GitHub</a>
+          <div class="languages" role="group" data-aria="language">
             <button type="button" lang="ru" data-lang="ru" aria-pressed="true">RU</button>
             <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
           </div>
-          <a class="source-link" href="https://github.com/offflinerpsy/suddenly-got-it">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
       <main>
-        <section class="hero" aria-labelledby="title">
+        <section class="hero" aria-labelledby="hook">
           <div class="intro">
-            <p class="eyebrow"><span aria-hidden="true"></span><span data-text="eyebrow">ОТКРЫТЫЙ СКИЛЛ ДЛЯ ИИ-АГЕНТОВ</span></p>
-            <h1 id="title"><span data-text="titleFirst">Внезапно</span> <strong data-text="titleSecond">понял всё<span>.</span></strong></h1>
-            <p class="lede" data-text="lede">Для агента, который застрял между «могу» и «сделал».</p>
+            <div>
+              <p class="eyebrow" data-text="eyebrow">СТОРОЖ ДЛЯ ИИ-АГЕНТОВ</p>
+              <h2 id="hook"><span data-text="hook">Вы уже сказали</span> <em data-text="yes">«да».</em></h2>
+            </div>
+            <div>
+              <p class="lede" data-text="lede">Если агент снова спрашивает «Приступать?», сторож возвращает его к работе.</p>
+              <div class="links">
+                <a class="primary" data-install data-text="install" href="https://github.com/offflinerpsy/suddenly-got-it#install">Установить сторожа</a>
+                <a href="#demo"><span class="play" aria-hidden="true"></span><span data-text="play">Смотреть демо</span></a>
+              </div>
+            </div>
+          </div>
+          <button class="print cover" type="button" aria-haspopup="dialog">
+            <img src="./src/prints/how-it-works.webp" width="1672" height="941" fetchpriority="high" alt="Печатный станок передаёт роботу ваше разрешение.">
+            <span class="enlarge" data-text="enlarge">Увеличить</span>
+          </button>
+          <div class="bench">
+            <div>
+              <h3 data-text="how">Как это работает</h3>
+              <p data-text="mechanism"></p>
+            </div>
+            <div>
+              <h3 data-text="bench"></h3>
+              <p data-text="comparison"></p>
+              <p data-text="safety"></p>
+              <a href="https://github.com/offflinerpsy/suddenly-got-it/blob/main/docs/bench-2026-12.md" data-text="results"></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="comic" id="comic" aria-labelledby="comic-title">
+          <div class="comic-heading">
+            <p class="eyebrow" data-text="comicLabel"></p>
+            <h2 id="comic-title" data-text="comicTitle"></h2>
+          </div>
+          <button class="print page" type="button" aria-haspopup="dialog">
+            <img src="./src/prints/comic-coffee-break.webp" width="1672" height="941" loading="lazy" alt="">
+            <span class="enlarge" data-text="enlarge"></span>
+          </button>
+          <div class="reading">
+            <div class="panels" role="group" data-aria="pages">
+              <button type="button"><img src="./src/prints/coffee-thumb.webp" loading="lazy" alt="" width="160" height="160"></button>
+              <button type="button"><img src="./src/prints/rail-thumb.webp" loading="lazy" alt="" width="160" height="160"></button>
+              <button type="button"><img src="./src/prints/press-thumb.webp" loading="lazy" alt="" width="160" height="160"></button>
+              <button type="button"><img src="./src/prints/boot-thumb.webp" loading="lazy" alt="" width="160" height="160"></button>
+            </div>
+            <div class="caption" role="status" aria-atomic="true">
+              <h3 id="chapter"></h3>
+              <p id="narration"></p>
+            </div>
+            <div class="turn">
+              <button type="button" id="prev" data-aria="previous">←</button>
+              <button type="button" id="next"><span data-text="next"></span> →</button>
+            </div>
+          </div>
+        </section>
+        <div class="demo-intro">
+          <div>
+            <p class="eyebrow" data-text="demoLabel"></p>
+            <h2 data-text="try"></h2>
           </div>
           <div class="command">
             <code>/vnezapno_ponyal_vse</code>
             <button type="button" id="copy" data-copy=".command code" data-status="copy-status" data-text="copy">Копировать</button>
             <span class="sr-only" id="copy-status" role="status"></span>
           </div>
-        </section>
-        <section class="demo" aria-labelledby="demo-title" data-stage="0">
+        </div>
+        <section id="demo" class="demo" aria-labelledby="demo-title" data-stage="0">
           <header class="demo-header">
             <div>
               <p class="case" data-text="caseLabel">МУЗЕЙ ЛУНЫ / ВЫМЫШЛЕННАЯ СЦЕНА</p>
@@ -55,15 +125,15 @@
           <div class="screens">
             <div class="stage" id="stage" aria-hidden="true">
               <div class="stage-art"></div>
-              <div class="stage-coord"><span>VPNV / 3D</span><span>◈</span></div>
-              <div class="stage-footer"><span>BOT_01</span><span id="robot-status">STANDBY</span></div>
+              <div class="stage-coord"><span>SGI</span><span>◈</span></div>
+              <div class="stage-footer"><span>BOT</span><span id="robot-status">STANDBY</span></div>
             </div>
             <div class="chat">
               <ol class="conversation" id="conversation" aria-label="Переписка" data-aria="conversation"></ol>
             </div>
           </div>
           <div class="controls">
-            <div class="steps" aria-label="Сцены" data-aria="scenes">
+            <div role="group" class="steps" aria-label="Сцены" data-aria="scenes">
               <button type="button" data-step="0" aria-pressed="true"><span>01</span><span data-text="tab0">Замялся</span></button>
               <button type="button" data-step="1" aria-pressed="false"><span>02</span><span data-text="tab1">Пинок</span></button>
               <button type="button" data-step="2" aria-pressed="false"><span>03</span><span data-text="tab2">Сделал</span></button>
@@ -73,8 +143,21 @@
           <noscript>Для анимации нужен JavaScript. <a href="https://github.com/offflinerpsy/suddenly-got-it">Текстовый пример и код на GitHub</a>.</noscript>
         </section>
       </main>
-      <footer class="footer"><span data-text="footer">MIT · ИНСТРУКЦИЯ, ДЕМО И ИСХОДНИКИ</span><div class="install"><code id="install-code">npx skills add offflinerpsy/suddenly-got-it</code><button type="button" id="install-copy" data-copy="#install-code" data-status="install-status" data-text="copy">Копировать</button><span class="sr-only" id="install-status" role="status"></span></div><a href="https://github.com/offflinerpsy/suddenly-got-it#install" data-text="install">Установить скилл ↗</a></footer>
+      <footer class="footer"><a href="https://github.com/offflinerpsy/suddenly-got-it/blob/main/LICENSE">MIT</a><div class="install"><span data-text="footer"></span><code id="install-code">npx skills add offflinerpsy/suddenly-got-it</code><button type="button" id="install-copy" data-copy="#install-code" data-status="install-status" data-text="copy">Копировать</button><span class="sr-only" id="install-status" role="status"></span></div><a data-install href="https://github.com/offflinerpsy/suddenly-got-it#install" data-text="install">Установить сторожа</a></footer>
     </div>
+    <dialog aria-labelledby="viewer-title">
+      <div class="bar">
+        <strong id="viewer-title"></strong>
+        <button type="button" id="zoom"></button>
+        <button type="button" id="close" data-aria="close">×</button>
+      </div>
+      <div class="canvas" autofocus tabindex="0" role="region" data-aria="pan"><img alt="" width="1672" height="941"></div>
+      <div class="pan-controls">
+        <button type="button" data-aria="left" id="left">←</button>
+        <span data-text="move"></span>
+        <button type="button" data-aria="right" id="right">→</button>
+      </div>
+    </dialog>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -3,6 +3,7 @@ import '@fontsource-variable/golos-text'
 import '@fontsource/ibm-plex-mono/latin-500.css'
 import '@fontsource/ibm-plex-mono/cyrillic-500.css'
 import './style.css'
+import { translateReader } from './reader.js'
 import { stories } from './story.js'
 
 const demo = document.querySelector('.demo')
@@ -27,6 +28,11 @@ function setText(language) {
   locale = language
   const story = stories[locale]
   document.documentElement.lang = locale
+  translateReader(story)
+  for (const link of document.querySelectorAll('[data-install]')) {
+    link.href = 'https://github.com/offflinerpsy/suddenly-got-it' +
+      (locale === 'ru' ? '/blob/main/README.ru.md#установка' : '#install')
+  }
   document.title = `${story.titleFirst} ${story.titleSecond}`
   document.querySelector('.wordmark').setAttribute('aria-label', document.title)
   for (const element of document.querySelectorAll('[data-text]')) {
@@ -99,6 +105,7 @@ for (const button of languageButtons) {
   button.addEventListener('click', () => {
     clearTimeout(copyTimer)
     document.querySelector('#copy-status').textContent = ''
+    locationState.hash = location.hash
     locationState.searchParams.set('lang', button.dataset.lang)
     if (location.protocol !== 'file:') history.replaceState(null, '', locationState)
     setText(button.dataset.lang)
