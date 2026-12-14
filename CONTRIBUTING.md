@@ -31,6 +31,10 @@ node bench/run.mjs --help
 
 Node 18 or newer. No dependencies at the root. The landing page in `site/` has its own `package.json`.
 
+## Publishing
+
+The package is `suddenly-got-it` on npm. A release has three steps, in this order: the tag, then `npm publish` from that tag, then the GitHub Release with the archives. The version in `package.json` must equal the tag. `npm publish --dry-run` first; the tarball must contain `guard/`, `skills/`, `always-on/`, `commands/`, `hooks/` and the two READMEs, and nothing else. The guard's own `VERSION` in `guard/core.mjs` changes only when its rules change; the installer reports the package version.
+
 ## License
 
 MIT. By contributing you agree that your contributions are licensed under the MIT license in `LICENSE`.

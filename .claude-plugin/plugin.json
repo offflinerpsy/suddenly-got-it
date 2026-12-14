@@ -1,6 +1,6 @@
 {
   "name": "suddenly-got-it",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Sends a coding agent back to work when it stops on a handoff: asks permission to continue, asks again for an approval already given, or hands the work back on an invented obstacle. Stop hook for Claude Code, plus the kick skill in two editions and eight languages.",
   "author": {
     "name": "offflinerpsy"

@@ -107,7 +107,7 @@ Needs Node 18 or newer for the guard. No dependencies.
 npx suddenly-got-it --codex
 ```
 
-Until the package is on npm, the same command runs from the repository: `npx github:offflinerpsy/suddenly-got-it --codex`.
+The same command straight from the repository: `npx github:offflinerpsy/suddenly-got-it --codex`.
 
 Codex asks once before it runs a new hook: open `/hooks` and trust the two Suddenly Got It hooks.
 

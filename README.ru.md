@@ -107,7 +107,7 @@
 npx suddenly-got-it --codex
 ```
 
-Пока пакет не в npm, та же команда запускается из репозитория: `npx github:offflinerpsy/suddenly-got-it --codex`.
+Та же команда напрямую из репозитория: `npx github:offflinerpsy/suddenly-got-it --codex`.
 
 Codex один раз спросит, прежде чем запустить новый хук: откройте `/hooks` и доверьте два хука Suddenly Got It.
 

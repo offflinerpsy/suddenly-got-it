@@ -2,6 +2,13 @@
 
 Versions follow [semver](https://semver.org/). Dates are the day a version was tagged.
 
+## [2.1.1] — 2026-12-14
+
+### Changed
+
+- **On npm.** `private` removed, `publishConfig` added, the two hook scripts and the installer are executable in the repository, and the Russian README ships in the tarball. The installer reports the version of the package it came with.
+- No change to the guard or the skill.
+
 ## [2.1.0] — 2026-12-14
 
 ### Added
@@ -60,6 +67,7 @@ See [docs/bench-2026-12.md](docs/bench-2026-12.md). On a plain request in a repo
 
 - Launch: the skill, an offline Three.js demo, a test of the installed Codex skill.
 
+[2.1.1]: https://github.com/offflinerpsy/suddenly-got-it/compare/v2.1.0...v2.1.1
 [2.1.0]: https://github.com/offflinerpsy/suddenly-got-it/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/offflinerpsy/suddenly-got-it/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/offflinerpsy/suddenly-got-it/compare/v1.2.0...v1.3.0

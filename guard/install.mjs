@@ -24,7 +24,6 @@ import { homedir } from "node:os"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { spawnSync } from "node:child_process"
-import { VERSION } from "./core.mjs"
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const args = process.argv.slice(2)
@@ -57,7 +56,7 @@ function copyGuard() {
     mkdirSync(dirname(join(guardCopy, f)), { recursive: true })
     copyFileSync(join(HERE, f), join(guardCopy, f))
   }
-  writeFileSync(join(guardHome, "VERSION"), VERSION + "\n")
+  writeFileSync(join(guardHome, "VERSION"), pkg.version + "\n")
 }
 
 // ---------- JSON settings, merged, with one backup ----------
@@ -162,7 +161,7 @@ if (OUT && (done.includes("codex") || done.includes("claude")) && !stillWired() 
   log(`remove ${guardHome}`)
   if (!DRY) rmSync(guardHome, { recursive: true, force: true })
 }
-console.log(`\nSuddenly Got It ${VERSION} · ${OUT ? "removed from" : DRY ? "checked for" : "installed for"}: ${done.join(", ") || "nothing"}`)
+console.log(`\nSuddenly Got It ${pkg.version} · ${OUT ? "removed from" : DRY ? "checked for" : "installed for"}: ${done.join(", ") || "nothing"}`)
 if (!OUT && done.includes("codex")) console.log("Codex asks once before it runs a new hook: open /hooks in Codex and trust the two Suddenly Got It hooks.")
 if (!OUT && done.includes("claude") && !PROJECT) console.log("For Claude Code the plugin is simpler and updates itself: /plugin marketplace add offflinerpsy/suddenly-got-it, then /plugin install suddenly-got-it@suddenly-got-it")
 if (!OUT && (done.includes("codex") || done.includes("claude") || done.includes("pi"))) console.log("Settings are environment variables: SGI_MAX_KICKS (default 4), SGI_EDITION=safe|original, SGI_LOG, SGI_OFF=1. Decisions are logged to ~/.suddenly-got-it/guard.log.")
