@@ -2,12 +2,14 @@
 
 Versions follow [semver](https://semver.org/). Dates are the day a version was tagged.
 
-## [Unreleased]
+## [2.1.0] — 2026-12-14
 
 ### Added
 
 - **Illustrations.** One image of how the guard works, the printing press, first in the README. The same story in three panels, the coffee break, under "The guard". Three more takes in `docs/illustrations/`.
 - **The landing page around them.** A first screen that says what the guard is, the press at full width with a reader that pans and fits on a phone, a four-page comic that turns by swipe, button or keyboard, and the bench in two languages. Two Playwright tests for the reader and the comic.
+
+No change to the guard's behaviour. One line in `guard/core.mjs` changed, the version string it logs; a bench run on 2.1.0 therefore prints a new guard hash for the same rules.
 
 ## [2.0.0] — 2026-12-14
 
@@ -58,6 +60,7 @@ See [docs/bench-2026-12.md](docs/bench-2026-12.md). On a plain request in a repo
 
 - Launch: the skill, an offline Three.js demo, a test of the installed Codex skill.
 
+[2.1.0]: https://github.com/offflinerpsy/suddenly-got-it/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/offflinerpsy/suddenly-got-it/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/offflinerpsy/suddenly-got-it/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/offflinerpsy/suddenly-got-it/compare/v1.1.1...v1.2.0
