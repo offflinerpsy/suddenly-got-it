@@ -2,6 +2,13 @@
 
 Versions follow [semver](https://semver.org/). Dates are the day a version was tagged.
 
+## [Unreleased]
+
+### Added
+
+- **Illustrations.** One image of how the guard works, the printing press, first in the README. The same story in three panels, the coffee break, under "The guard". Three more takes in `docs/illustrations/`.
+- **The landing page around them.** A first screen that says what the guard is, the press at full width with a reader that pans and fits on a phone, a four-page comic that turns by swipe, button or keyboard, and the bench in two languages. Two Playwright tests for the reader and the comic.
+
 ## [2.0.0] — 2026-12-14
 
 The project was a skill. It is now a skill and a stop guard.

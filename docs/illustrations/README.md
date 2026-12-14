@@ -10,6 +10,8 @@ Five images, one product. Each is 1672 × 941, PNG, 256 colours, about 1 MB. Gen
 | [`switchyard.png`](switchyard.png) | A paper railway: the request and the reply as tickets, a switch that routes the train past the buffer stop. | Landing page |
 | [`arcade.png`](arcade.png) | The product's own 8-bit robot and the flying boot from the demo. | Landing page |
 
+The landing page keeps its own copies of all five in `site/src/prints/`, as WebP with a thumbnail for each page of its comic. The caption on `arcade.png` was corrected after the first take: it said "Repeated approval test", the bench scenario is a plain request at the first confirmation, and only that line was repainted.
+
 ## The main image
 
 [The prompt](#prompt) names an earlier take as its reference, [`stop-press.png`](stop-press.png). The reference had no robot and put the safety result beside the drawing; the final added the robot at work and moved both results into one band.
