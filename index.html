@@ -1,27 +1,497 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f0e4" />
-    <meta name="description" content="A skill for coding agents that search the workspace when there is nothing to do and guess file names. Answers from the thread, lists a folder once, returns one to three lines." />
-    <title>Suddenly Got It — a skill for agents that search when there is nothing to do</title>
-    <link rel="canonical" href="https://offflinerpsy.github.io/suddenly-got-it/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://offflinerpsy.github.io/suddenly-got-it/" />
-    <meta property="og:title" content="Suddenly Got It — a skill for agents that search when there is nothing to do" />
-    <meta property="og:description" content="With no task, gpt-6.2-sol in Codex made 6 and 10 tool calls before asking which one. With the skill: 0. Original and work-safe edition, 8 languages." />
-    <meta property="og:image" content="https://offflinerpsy.github.io/suddenly-got-it/og.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Suddenly Got It — a skill for agents that search when there is nothing to do" />
-    <meta name="twitter:description" content="With no task, a coding agent made 6 and 10 tool calls before asking which one. With the skill: 0." />
-    <meta name="twitter:image" content="https://offflinerpsy.github.io/suddenly-got-it/og.png" />
-    <script type="module" crossorigin src="/suddenly-got-it/assets/index-DdKn66Qk.js"></script>
-    <link rel="stylesheet" crossorigin href="/suddenly-got-it/assets/index-_u9sxIsW.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3efe3">
+    <meta name="description" content="A stop guard for coding agents that ask &quot;Shall I proceed?&quot; after they were told to go.">
+    <title>Suddenly Got It — a stop guard for coding agents that ask twice for permission</title>
+    <link rel="canonical" href="https://offflinerpsy.github.io/suddenly-got-it/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://offflinerpsy.github.io/suddenly-got-it/">
+    <meta property="og:title" content="Suddenly Got It — a stop guard for coding agents that ask twice for permission">
+    <meta property="og:description" content="Your coding agent stops at “Shall I proceed?” after you said yes. The guard sends it back to work.">
+    <meta property="og:image" content="https://offflinerpsy.github.io/suddenly-got-it/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Suddenly Got It — a stop guard for coding agents that ask twice for permission">
+    <meta name="twitter:description" content="Your coding agent stops at “Shall I proceed?” after you said yes. The guard sends it back to work.">
+    <meta name="twitter:image" content="https://offflinerpsy.github.io/suddenly-got-it/og.png">
+    <script type="module" crossorigin src="./assets/index-ccoxFZug.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BiFB2oEv.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div class="shell" id="top">
+      <header class="top">
+        <h1 id="title">
+          <a class="wordmark" href="#top">
+            <svg aria-hidden="true" viewBox="0 0 40 40" width="40" height="40">
+              <path d="M19 5h3v8h-3zM4 17h32v13H4z" fill="currentColor"/>
+              <circle cx="20.5" cy="5" r="3.5" fill="#ff7443" stroke="currentColor" stroke-width="2"/>
+              <rect x="6" y="10" width="29" height="25" rx="7" fill="#ff7443" stroke="currentColor" stroke-width="2.5"/>
+              <rect x="10" y="15" width="21" height="14" rx="4" fill="currentColor"/>
+              <path d="M16 19v6m9-6v6" stroke="#b8f1cf" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <span><span data-text="titleFirst">Внезапно</span> <strong data-text="titleSecond">понял всё<span>.</span></strong></span>
+          </a>
+        </h1>
+        <nav class="nav" data-aria="nav">
+          <a href="#comic" data-text="comic">Комикс</a>
+          <a href="#demo" data-text="demo">Демо</a>
+          <a class="source-link" href="https://github.com/offflinerpsy/suddenly-got-it">GitHub</a>
+          <div class="languages" role="group" data-aria="language">
+            <button type="button" lang="ru" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </nav>
+      </header>
+      <main>
+        <section class="hero" aria-labelledby="hook">
+          <div class="intro">
+            <div>
+              <p class="eyebrow" data-text="eyebrow">СТОРОЖ ДЛЯ ИИ-АГЕНТОВ</p>
+              <h2 id="hook"><span data-text="hook">Вы уже сказали</span> <em data-text="yes">«да».</em></h2>
+            </div>
+            <div>
+              <p class="lede" data-text="lede">Если агент снова спрашивает «Приступать?», сторож возвращает его к работе.</p>
+              <div class="links">
+                <a class="primary" data-install data-text="install" href="https://github.com/offflinerpsy/suddenly-got-it#install">Установить сторожа</a>
+                <a href="#demo"><span class="play" aria-hidden="true"></span><span data-text="play">Смотреть демо</span></a>
+              </div>
+            </div>
+          </div>
+          <button class="print cover" type="button" aria-haspopup="dialog">
+            <img src="./assets/how-it-works-df7DRgHK.webp" width="1672" height="941" fetchpriority="high" alt="Печатный станок передаёт роботу ваше разрешение.">
+            <span class="enlarge" data-text="enlarge">Увеличить</span>
+          </button>
+          <div class="bench">
+            <div>
+              <h3 data-text="how">Как это работает</h3>
+              <p data-text="mechanism"></p>
+            </div>
+            <div>
+              <h3 data-text="bench"></h3>
+              <p data-text="comparison"></p>
+              <p data-text="safety"></p>
+              <a href="https://github.com/offflinerpsy/suddenly-got-it/blob/main/docs/bench-2026-12.md" data-text="results"></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="comic" id="comic" aria-labelledby="comic-title">
+          <div class="comic-heading">
+            <p class="eyebrow" data-text="comicLabel"></p>
+            <h2 id="comic-title" data-text="comicTitle"></h2>
+          </div>
+          <button class="print page" type="button" aria-haspopup="dialog">
+            <img src="./assets/comic-coffee-break-MOA2GAn8.webp" width="1672" height="941" loading="lazy" alt="">
+            <span class="enlarge" data-text="enlarge"></span>
+          </button>
+          <div class="reading">
+            <div class="panels" role="group" data-aria="pages">
+              <button type="button"><img src="./assets/coffee-thumb-AtwmDNa6.webp" loading="lazy" alt="" width="160" height="160"></button>
+              <button type="button"><img src="./assets/rail-thumb-DXbCoqw3.webp" loading="lazy" alt="" width="160" height="160"></button>
+              <button type="button"><img src="./assets/press-thumb-CV0WfmZ4.webp" loading="lazy" alt="" width="160" height="160"></button>
+              <button type="button"><img src="./assets/boot-thumb-Df_ZkcjN.webp" loading="lazy" alt="" width="160" height="160"></button>
+            </div>
+            <div class="caption" role="status" aria-atomic="true">
+              <h3 id="chapter"></h3>
+              <p id="narration"></p>
+            </div>
+            <div class="turn">
+              <button type="button" id="prev" data-aria="previous">←</button>
+              <button type="button" id="next"><span data-text="next"></span> →</button>
+            </div>
+          </div>
+        </section>
+        <div class="demo-intro">
+          <div>
+            <p class="eyebrow" data-text="demoLabel"></p>
+            <h2 data-text="try"></h2>
+          </div>
+          <div class="command">
+            <code>/vnezapno_ponyal_vse</code>
+            <button type="button" id="copy" data-copy=".command code" data-status="copy-status" data-text="copy">Копировать</button>
+            <span class="sr-only" id="copy-status" role="status"></span>
+          </div>
+        </div>
+        <section id="demo" class="demo" aria-labelledby="demo-title" data-stage="0">
+          <header class="demo-header">
+            <div>
+              <p class="case" data-text="caseLabel">МУЗЕЙ ЛУНЫ / ВЫМЫШЛЕННАЯ СЦЕНА</p>
+              <h2 id="demo-title" data-text="demoTitle">Дело о двух CSV</h2>
+            </div>
+            <p class="stage-status" id="stage-status" role="status"><span aria-hidden="true"></span><span id="stage-label"></span></p>
+          </header>
+          <div class="screens">
+            <div class="stage" id="stage" aria-hidden="true">
+              <div class="stage-art"></div>
+              <div class="stage-coord"><span>SGI</span><span>◈</span></div>
+              <div class="stage-footer"><span>BOT</span><span id="robot-status">STANDBY</span></div>
+            </div>
+            <div class="chat">
+              <ol class="conversation" id="conversation" aria-label="Переписка" data-aria="conversation"></ol>
+            </div>
+          </div>
+          <div class="controls">
+            <div role="group" class="steps" aria-label="Сцены" data-aria="scenes">
+              <button type="button" data-step="0" aria-pressed="true"><span>01</span><span data-text="tab0">Замялся</span></button>
+              <button type="button" data-step="1" aria-pressed="false"><span>02</span><span data-text="tab1">Пинок</span></button>
+              <button type="button" data-step="2" aria-pressed="false"><span>03</span><span data-text="tab2">Сделал</span></button>
+            </div>
+            <button class="action" type="button" id="action"><span id="action-label">Дать пинка</span><span id="action-icon" aria-hidden="true">↳</span></button>
+          </div>
+          <noscript>Для анимации нужен JavaScript. <a href="https://github.com/offflinerpsy/suddenly-got-it">Текстовый пример и код на GitHub</a>.</noscript>
+        </section>
+      </main>
+      <footer class="footer"><a href="https://github.com/offflinerpsy/suddenly-got-it/blob/main/LICENSE">MIT</a><div class="install"><span data-text="footer"></span><code id="install-code">npx skills add offflinerpsy/suddenly-got-it</code><button type="button" id="install-copy" data-copy="#install-code" data-status="install-status" data-text="copy">Копировать</button><span class="sr-only" id="install-status" role="status"></span></div><a data-install href="https://github.com/offflinerpsy/suddenly-got-it#install" data-text="install">Установить сторожа</a></footer>
+    </div>
+    <dialog aria-labelledby="viewer-title">
+      <div class="bar">
+        <strong id="viewer-title"></strong>
+        <button type="button" id="zoom"></button>
+        <button type="button" id="close" data-aria="close">×</button>
+      </div>
+      <div class="canvas" autofocus tabindex="0" role="region" data-aria="pan"><img alt="" width="1672" height="941"></div>
+      <div class="pan-controls">
+        <button type="button" data-aria="left" id="left">←</button>
+        <span data-text="move"></span>
+        <button type="button" data-aria="right" id="right">→</button>
+      </div>
+    </dialog>
   </body>
 </html>
+
+<!-- Project license
+MIT License
+
+Copyright (c) 2026 offflinerpsy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Bundled dependencies
+three
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+@fontsource-variable/unbounded
+Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+@fontsource-variable/golos-text
+Copyright 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+@fontsource/ibm-plex-mono
+Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
